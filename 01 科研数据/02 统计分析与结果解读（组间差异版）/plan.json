@@ -1,0 +1,7 @@
+{
+ "source":"Synthetic dictionary, SKILL.md §示例",
+ "id":"id","group":"arm","outcome":"response","unit":"mm",
+ "groups":["B","A"],"design":"independent","method":"mean",
+ "missing":["","NA"],"minimum":0,"dedup":"equal_first",
+ "alpha":0.05,"figure":"strip","seed":721
+}

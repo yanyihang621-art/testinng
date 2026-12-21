@@ -1,0 +1,41 @@
+{
+  "_comment": "可复用的分析设计声明模板（示意，非平台正式文件）。用法：python scripts/run_case.py --input /input --spec analysis_spec.json；或把它作为 case.json 的 analysis 字段。",
+  "type": "correlation",
+  "group_col": "<分组列名，仅 two_group/multi_group 需要>",
+  "value_col": "<观测指标列名，仅 two_group/multi_group 需要>",
+  "x": "<相关/配对/列联的第一个变量>",
+  "y": "<相关/配对/列联的第二个变量>",
+  "notes": {
+    "type_options": [
+      "two_group",
+      "multi_group",
+      "paired",
+      "correlation",
+      "categorical_association",
+      "descriptive"
+    ],
+    "priority": "显式声明 > 任务文本关键词+数据形态推断",
+    "alpha": 0.05,
+    "seed": 20261214
+  },
+  "examples_v4": [
+    {
+      "type": "regression",
+      "predictors": [
+        "cement",
+        "water",
+        "age"
+      ],
+      "y": "compressive_strength"
+    },
+    {
+      "type": "one_sample",
+      "value_col": "petal_length",
+      "mu0": 3.5,
+      "alternative": "two-sided"
+    },
+    {
+      "type": "descriptive_only"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Q2 stats Skill 运行时依赖（本地实测版本，供复现参考）
+numpy>=1.26        # tested 2.5.5
+scipy>=1.11        # tested 1.18.1
+pandas>=2.0        # tested 3.1.2
+matplotlib>=3.7    # tested 3.11.2（可选：无则跳过图并记录原因）
+openpyxl>=3.1      # tested 3.1.5（读 .xlsx；可选）
+xlrd>=2.0          # tested 2.0.2（读旧 .xls；可选）
+# 可选（仅记录环境，主流程不依赖）: statsmodels>=0.14  # tested 0.15.0
+# 说明：SQLite 用 Python 标准库 sqlite3；YAML 字典无 PyYAML 时有内置解析器兜底。
+# 所有统计量/CI/图表固定种子 SEED=20261214，不依赖网络。
