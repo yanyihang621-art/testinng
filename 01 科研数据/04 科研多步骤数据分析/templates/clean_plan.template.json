@@ -1,0 +1,34 @@
+{
+  "_note": "最小清洗/分析计划模板；正式运行时由 mda_case.py 解析 case.json，本文件只作字段参考，不替代本次案例的真实输入。",
+  "case_id": "my-case-001",
+  "datasets": [
+    {
+      "path": "data.csv",
+      "target": "petal_length",
+      "group_by": "species"
+    }
+  ],
+  "constraints": {
+    "duplicate_policy": "flag",
+    "numeric_impute": "median",
+    "outlier_action": "flag",
+    "outlier_iqr_k": 1.5,
+    "outlier_mad_z": 3.5,
+    "max_missing_column_rate": 0.5,
+    "required_columns": ["petal_length"],
+    "key_columns": ["sample_id"],
+    "domain_rules": {}
+  },
+  "output_contract": [
+    "case_id",
+    "cleaned_table",
+    "statistics",
+    "figures",
+    "report",
+    "rules",
+    "evidence",
+    "anomalies",
+    "uncertainty",
+    "row_counts"
+  ]
+}

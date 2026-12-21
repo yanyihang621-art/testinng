@@ -1,138 +1,70 @@
 ---
-name: weekly-skill
-description: "Evidence-first statistical analysis for research tables: audit missing values, invalid numeric entries, duplicates and outliers; compute assumption-aware group tests, effect sizes and confidence intervals; read CSV/JSON/SQLite; and emit reproducible report, cleaned table and result.json evidence."
+name: statistical-analysis-interpreter
+description: Evidence-first statistical analysis and scientific interpretation for messy CSV/TSV/JSON/read-only-SQLite research tables. Audits missing values, invalid numeric strings, exact duplicates, and outliers across four separate ledgers; supports explicit analysis plans, derived columns, assumption-aware 12-method inference with raw-unit CIs, effect sizes, Holm multiplicity control, OLS HC3/Cook's D/RESET-2 diagnostics, reproducible SVG evidence, independent source recomputation, and atomic output_contract finalization.
+license: MIT
+metadata:
+  version: "8.0.0"
+  compatibility: "Python 3.9+ stdlib only (auto-uses numpy/scipy when installed)"
 ---
 
-# StatAudit — evidence-first statistical analysis
+# Statistical Analysis & Evidence-First Interpretation (v8.0)
 
-Use this Skill whenever a research task asks you to describe data, compare groups, quantify an association, interpret a confidence interval or effect size, or produce a reproducible statistical report from tabular inputs. It is designed for messy scientific tables and mixed CSV/JSON/SQLite materials. It produces evidence; the Agent remains responsible for reading the real task and mapping the requested output contract.
+> Execution budget: **64 requests / 900 s / 16,384 tokens**. Read actual `/input/case.json`, `/input/task.md`, data dictionaries, and tables first; never substitute remembered values from named datasets (e.g., Concrete, Iris, Wine) or assume column units/semantics from labels.
 
-## Non-negotiable operating rules
+## Non-Negotiable Rules
+1. **Compute, never invent**: Every reported statistic must come from executing code on the supplied inputs. Never fill missing/invalid values with zero or silently drop outliers.
+2. **Respect design and estimand**: `auto_exploratory` is an exploratory screen. When `task.md` or `case.json` asks a specific question, method, subgroup, derived variable, or multiplicity family, declare it in `/app/work/plan.json` BEFORE running confirmatory inference. Never select a method to chase a smaller p-value.
+3. **Four separate quality ledgers**: Track missing cells, invalid numeric strings, exact duplicate groups (`duplicate_policy` defaults to `retain`; use `drop_exact` only when justified—an identical feature row is not automatically a duplicate subject), and Tukey/Modified-Z outliers (`flag_and_retain`) independently. When exact duplicates exist under `retain`, inspect `duplicate_sensitivity` alongside primary results.
+4. **Effect magnitude + uncertainty + guarded wording**: Always report raw-unit estimates with `(1-alpha)` CI, compatible effect size + direction, exact test statistic, df, raw and Holm-adjusted p-values, and unverified assumptions (especially row independence). Distinguish statistical evidence from practical significance or causation; non-significance is NOT equivalence; a 95% CI for a mean is NOT a 95% individual range; rank tests assess stochastic ordering, not automatically medians.
+5. **Read-only SQLite boundary**: Only single read-only `SELECT` / `WITH` or allow-listed schema `PRAGMA` (`table_info`, `table_list`, `index_list`, `foreign_key_list`, `database_list`) under `mode=ro` + `query_only=ON` + SQLite authorizer; record exact query and source SHA-256.
+6. **Complete `output_contract` atomically**: Final `/app/output/result.json` must contain the exact `case_id` and every original top-level `output_contract` field with honest `status`, `sources`, `uncertainty`, `change_record`, and `artifacts`.
 
-1. **Read the actual inputs first.** Inspect the runtime `task.md`, `case.json`, and any `environment/resources.yaml`. Use actual columns, units, study design and output requirements. Never substitute remembered values for an Iris, Wine, Concrete or other named dataset; never assume a domain label makes a method appropriate.
-2. **Compute, do not invent.** Every reported number must come from executing code on the supplied values or from supplied metadata. Preserve nulls and failures as nulls with reasons. Do not fill missing values with zero or fabricate a p-value.
-3. **Respect the stated estimand and design.** Auto screening is exploratory. If the task asks a specific comparison, outcome, method, multiplicity family, equivalence margin, or output schema, express that request in a plan and report it as the primary analysis. Do not choose the method that gives the smallest p-value.
-4. **Clean transparently.** Missing, invalid numeric text, exact duplicates and distribution-tail candidates are separate ledgers. The default retains rows and flags issues. Use `drop_exact` only when the task/provenance explicitly justifies exact-row deduplication; an identical feature vector is not automatically a duplicate person or specimen. Never silently remove outliers.
-5. **Bring magnitude and uncertainty with every claim.** Report estimates in original units, compatible confidence intervals, effect size with its definition/direction, exact test statistic and df where applicable, raw and adjusted p-values when multiplicities exist, and the assumptions that remain unverified.
-6. **Never overstate.** A significant result is evidence against a null model, not proof of efficacy or causation. A non-significant result is not proof of no difference or equivalence. A 95% CI for a mean is not a 95% range of individuals. Rank tests are not automatically median tests.
-7. **Finish the contract.** `result.json` must contain `case_id`, all original `output_contract` fields at its top level, and honest `status`, `sources`, `uncertainty`, `change_record`, `artifacts`. Do not leave an auto-generated draft unmapped. The runtime says final actual results belong under `/app/output`.
+---
 
-## Locate the installed Skill
-
-Let `SKILL_DIR` be the directory containing this `SKILL.md` (the platform installs it at `/skills/weekly-skill`). Let `PY` be an interpreter with NumPy and SciPy (`python3`, or `python` if needed). Paths below assume the runtime contract `/input`, `/app/work`, `/app/output`; if the current task supplies different paths, use the actual paths.
+## 4-Command Closed-Loop Workflow
 
 ```bash
-SKILL_DIR="/skills/weekly-skill"          # or the directory where this SKILL.md was loaded from
-PY=python3
-"$PY" "$SKILL_DIR/scripts/statlab.py" --version
-"$PY" "$SKILL_DIR/scripts/statlab.py" inspect --input /input --out /app/work/inventory.json
+S=/skills/weekly-skill/scripts
+mkdir -p /app/work /app/output
+
+# 1) Read-only discovery of CSV/TSV/JSON/SQLite tables, schemas & output_contract
+python3 -B "$S/stat_runner.py" inspect --input /input --case /input/case.json --out /app/work/inventory.json
+
+# 2) Run analysis (auto-compiles case.json analysis_plan/derive if present, else disclosed auto_exploratory)
+python3 -B "$S/stat_runner.py" analyze --input /input --case /input/case.json \
+  --out /app/output --work /app/work --seed 20250308
 ```
 
-`inspect` only discovers inputs and roles. It does not test hypotheses. Supported readers include sniffed CSV/TSV, JSON/JSONL tables, inline JSON rows, SQLite tables/views, and a single read-only `SELECT`/`WITH` query from `case.json` or a `.sql` file. If an optional format (for example XLSX without its reader) is not parsed, record it and use a real available converter; do not pretend it was analyzed.
+Open `/app/output/result.json` and `/app/output/report.md`. If `task.md` specifies explicit research questions, derived bins/ratios/expressions, group order, custom SQLite `SELECT`, or predeclared methods not already in `case.json`, write `/app/work/plan.json` and rerun Step 2 with `--plan /app/work/plan.json`.
 
-## Fast path: run the evidence engine
+### Predeclared Method & `plan.json` Reference (12 Supported Methods)
 
-First run the evidence engine on the actual input. If the runtime `case.json` carries an explicit `analysis_plan` (also accepted as `analysisPlan` / `plan.questions`), the engine automatically compiles it into a confirmatory plan: `group_compare` / `group_comparison`, `correlation`, `paired`, `ols`, `categorical_association`, and `descriptive` are recognized; common explicit test names (for example `welch_anova`, `kruskal`, `mann_whitney`, `pearson`, `paired_t`) are preserved as requested methods. A `derive` block in the manifest is applied and audited before analysis (numeric binning with edge labels, numerator/denominator ratios, or safe arithmetic expressions); `group_order` controls categorical display order and `cleaning.duplicate_policy` is honored. `result.json.applied_plan.source` records what was used. With no explicit plan, the same command runs the disclosed auto exploratory screen: it profiles every table, computes numeric/categorical descriptives, audits quality, screens each categorical grouping variable against each numeric outcome, computes numeric correlations with multiplicity adjustments, fits an exploratory OLS only when a target-like name is present, and generates descriptive figures.
-
-```bash
-"$PY" "$SKILL_DIR/scripts/statlab.py" analyze \
-  --input /input --case /input/case.json \
-  --out /app/output --work /app/work \
-  --seed 20250308 --bootstrap 1500
-```
-
-If `/input/case.json` does not exist, omit `--case`. The command writes:
-
-- `/app/output/result.json` — canonical machine-readable values and all evidence; `/app/output/analysis_evidence.json` is an untouched copy of this computed evidence.
-- `/app/output/report.md` — human-readable tables and guarded interpretations.
-- `/app/output/cleaned_<dataset_id>.csv` and `/app/output/cleaned.csv` — canonicalized primary-view values (numeric strings normalized, missing blank); original values remain in `evidence/raw_snapshot_*.csv` and the unmodified source.
-- `/app/output/audit/row_quality_<dataset_id>.csv` — row-level missing/invalid/duplicate/outlier flags.
-- `/app/output/figures/*.png` and `*.svg` when plotting is available — descriptive figures only.
-- `/app/output/run.log` — settings, input hashes and completed actions.
-
-Read the JSON summary printed to stdout, then **actually open** `result.json` and `report.md`. In `result.json`, dataset-level evidence is under `datasets[*]`; primary found effects are under `primary_results`; inferential objects are in both `datasets[*].results` and top-level `results`. `derived_columns` records every bin/ratio/expression applied. When an `output_contract` is present, common unambiguous required names (for example `n_rows`, `variables`, `key_findings`, `assumptions`, `outputs`, `cleaned_data`, `report_path`, `p_value`, `effect_size`, `confidence_interval`) are also mapped to the top level automatically and listed in `contract_validation.auto_mapped_fields`; `contract_validation.valid` and `output_contract.needs_agent_mapping` say what still needs review.
-
-### Interpret the schema before believing the screen
-
-- `status: ok` means the engine completed; it does not mean every assumption passed or every result is confirmatory.
-- `analysis_mode: auto_exploratory` is a broad screen. Its `multiple_testing` annotations state the family. Use it to orient, then write a plan for the task's actual primary questions.
-- Every group result contains `unit`, `group` summaries with n, `n_used`, `n_excluded`, `assumptions`, `method_selection.primary_short` and `reason`, `primary`, `sensitivity`, optional `posthoc`, and `multiple_testing`.
-- `primary.estimates` contains raw-unit estimates with CIs (for example mean difference, Hodges–Lehmann shift). `primary.effect_sizes` contains named dimensionless effects, each with `estimate`, `direction`, optional `ci`, and a heuristic magnitude label. Treat heuristic labels as conventional, not domain thresholds.
-- `audit` holds missing counts/IDs, invalid numeric text, exact-duplicate groups, and Tukey/modified-z tail candidates. `cleaning_ledger` explicitly records any deletion; an empty ledger means rows were retained. `rows_in_primary_view` is the row count after only the declared global policy; each analysis still excludes its own invalid/missing outcome values and reports that n.
-- If `status` is `partial` or `insufficient_evidence`, read `status_reasons`, `reason`, and `analysis_errors`. Report the supported part and the precise limitation; never upgrade it to a completed claim.
-
-## Plan mode: bind the analysis to the task
-
-Auto mode cannot infer the study design or which outcome is primary. After inspecting the task and actual columns, write `/app/work/plan.json`, then rerun with `--plan`. A plan does not embed data or answers. See `templates/plan.example.json` and `references/plan-schema.md`.
-
-```json
-{
-  "seed": 20250308,
-  "bootstrap": 1500,
-  "alpha": 0.05,
-  "cleaning": {"duplicate_policy": "retain", "outlier_policy": "flag_and_retain"},
-  "analyses": [
-    {"id": "primary_groups", "type": "group_comparison", "dataset": "data.csv",
-     "outcome": "actual_outcome_column", "group": "actual_group_column", "method": "auto",
-     "question": "Copy the specific research question here"},
-    {"id": "association", "type": "correlation", "x": "actual_x", "y": "actual_y", "method": "auto"},
-    {"id": "adjusted_model", "type": "ols", "target": "actual_y", "predictors": ["actual_x1", "actual_x2"]}
-  ]
-}
-```
-
-Replace every placeholder with actual column names; the snippet is an interface example, not a finding. Supported operation types:
-
-| Task asks for | Plan `type` | Required keys | Optional |
+| Research question / design | `type` | `method` options | Primary estimate, effect & key boundary |
 |---|---|---|---|
-| Compare a numeric outcome across a categorical group | `group_comparison` | `outcome`, `group` | `method`: `auto` (default), `student_t`, `welch_t`, `mann_whitney`, `anova`, `welch_anova`, `kruskal`; `alpha`, `seed`, `bootstrap`, `question`, `id` |
-| Compare two measurements on the same rows | `paired_comparison` | `columns`: `[col1, col2]` | `method`: `auto`, `paired_t`, `wilcoxon`; `alpha`, etc. Use only when row pairing is real, not merely adjacent columns |
-| Numeric–numeric association | `correlation` | `x`, `y` | `method`: `auto`, `pearson`, `spearman` |
-| Two categorical variables / contingency table | `categorical_association` | `x`, `y` | `alpha`, etc. |
-| Adjusted linear association | `ols` | `target`, `predictors` (numeric columns) | `alpha`, etc. |
-| Only describe columns | `describe` | optional `columns` | Results are already in `datasets[*].descriptive` |
+| 2 independent numeric groups | `group_comparison` | `auto`, `welch_t`, `student_t`, `mann_whitney` | Mean diff + Welch/pooled CI + Hedges' g; or HL shift + rank-biserial r (not auto median test) |
+| >=3 independent numeric groups | `group_comparison` | `auto`, `anova`, `welch_anova`, `kruskal` | F/H, eta²/epsilon², automatic Holm-adjusted pairwise post-hocs (`posthoc.csv`) |
+| Paired measurements on same subjects | `paired_comparison` | `auto`, `paired_t`, `wilcoxon` | Mean/median diff (`col1 - col2`), Cohen's dz / matched rank-biserial (only for true pairing) |
+| Numeric–numeric association | `correlation` | `auto`, `pearson`, `spearman` | r / rho + Fisher-z CI, p + Holm family adjustment (association != causation) |
+| Categorical contingency table | `categorical_association` | `auto`, `chi_square`, `fisher` | Pearson chi² + Cramér's V (expected cell check); exact Fisher + Woolf OR CI (2x2 only; >2x2 rejected) |
+| Linear regression (simple or multivariable) | `ols` | `ols` | R²/adj-R², OLS & HC3 robust SE/CI, residual Shapiro, Cook's D > 4/n refit sensitivity, Ramsey RESET-2 |
 
-For legacy convenience, a group operation may instead use `type` equal to an explicit method name (`welch_anova`, `kruskal`, etc.); its method then defaults to that name. `method: auto` uses a disclosed rule based on diagnostics, never on p-values. State a method explicitly only when the task/protocol requires it; still report the diagnostics and the other methods as sensitivity.
+Optional `plan.json` keys: `cleaning: {"duplicate_policy": "retain"|"drop_exact"}`, `datasets: {"<id>": {"duplicate_policy": "..."}}`, `column_roles: {"col": "categorical_coded"|"numeric"|"identifier"}`, `sql: "SELECT ..."`, `group_order: [...]`, `derive: [{"name": "...", "type": "bin"|"ratio"|"expr", ...}]`. See [references/methods-and-contract.md](./references/methods-and-contract.md) for full schema and unsupported-method escalation rules.
 
-`cleaning.duplicate_policy` is global (`retain` default, or `drop_exact` only with justification). A per-dataset override may be placed in top-level `datasets: {"<dataset_id-or-label>": {"duplicate_policy": "..."}}`. Outliers are always flagged and retained. With multiple discovered tables, provide `dataset` for each operation using a dataset ID from `inspect`/`result.json`, a source filename, or a SQLite table name; otherwise the ambiguous operation is recorded as a failure. If multiple tables are really one logical SQL join, put the explicit read-only join as `sql` in the manifest or run it yourself with sqlite3 and save its real result as CSV under `/app/work`, then point the plan at both the raw tables and the derived table.
-
-## Output-contract completion — mandatory before answering
-
-The canonical engine cannot know what arbitrary `output_contract` field names mean. The runtime requires final `/app/output/result.json` to include **every original `output_contract` field at top level plus `case_id`**, with honest status, sources, uncertainty and change records. Do the following after the analysis is complete (auto or plan):
-
-1. Re-read `/input/case.json`'s actual `output_contract` and any schema in `/input/task.md`. `result.json` records `output_contract.required_fields`, `contract_validation` and `needs_agent_mapping`. If `contract_validation.valid` is already `true` and the auto-mapped meanings match the task, no extra overlay is required; otherwise continue below. Treat `auto:` mappings as a reviewed starting point, not as permission to leave a semantically wrong value in place.
-2. Compute the real requested values from the governing evidence object(s). Do not confuse units: a mean difference uses original units; standardized effect uses its symbol; a multi-group omnibus p is not a pairwise adjusted p. If the task asks for tables, include arrays/objects; cleaned data/report/figure paths should point to files that actually exist under `/app/output`.
-3. Write only a JSON object of field→value mappings to `/app/work/contract_values.json`. You may use a small Python script to pull values from `result.json`; never hand-type a statistic. For example, mapping a hypothetical contract with `primary_p_value` and `cleaned_rows` uses the actual primary result's `primary.p_value` and the dataset's `rows_in_primary_view`. Put human-readable conclusions in clearly text contract fields without adding claims absent from evidence.
-4. Merge and validate atomically:
-
+### Step 3 — Independent Recomputation & Hash Verification
 ```bash
-"$PY" "$SKILL_DIR/scripts/statlab.py" finalize \
-  --input /input/case.json --canonical /app/output/result.json \
-  --values /app/work/contract_values.json --out /app/output/result.json
-"$PY" "$SKILL_DIR/scripts/statlab.py" validate-output \
-  --input /input/case.json --result /app/output/result.json
+python3 -B "$S/verify_recompute.py" --output-dir /app/output
 ```
+Independently re-reads the original input files/SQLite DB, checks source SHA-256, recomputes row counts, statistics, p-values, Holm adjustments, and verifies every SVG's embedded `data_hash`.
 
-`finalize` keeps all computed evidence, overlays top-level contract fields, refuses a wrong `case_id`, writes `contract_validation`, and exits nonzero if required keys are missing. An `ok` result may not leave a required field null; for a genuinely `partial`/`insufficient_evidence` result, put the key with null/[] plus the reason in `uncertainty` or the mapped explanation field and state the limit. Never rename or drop an original contract key. If no `output_contract` exists in the input, still retain the canonical `case_id`, status and evidence companions and tailor `report.md`/an added `answer.md` to the narrative request. See `references/contract-and-outputs.md` for schema and mapping patterns.
+### Step 4 — Atomic `output_contract` Finalization & Validation
+Check `output_contract.needs_agent_mapping` and `contract_validation.valid` in `/app/output/result.json`. If any task-specific contract field needs custom mapping (never hand-type statistics—extract programmatically from `analysis_evidence.json`), write `/app/work/contract_values.json` and run:
+```bash
+python3 -B "$S/stat_runner.py" finalize --case /input/case.json \
+  --canonical /app/output/result.json --values /app/work/contract_values.json --out /app/output/result.json
+python3 -B "$S/stat_runner.py" validate-output --case /input/case.json --result /app/output/result.json
+```
+*(If `contract_validation.valid` is already `true` and all auto-mapped meanings match the task, run `validate-output` directly.)*
 
-## If the task needs more than the built-in operations
-
-- First use plan mode for every supported question. Avoid fitting every available column just because a dataset has many columns.
-- For an outcome not covered (for example equivalence/non-inferiority, survival, mixed models, multiple imputation, mediation, clustering, or a specific contrast), the CLI's standard tests are **not** that analysis. State the limitation and implement the correct pre-specified analysis with installed scientific libraries if feasible; preserve the same evidence fields, n/exclusions, assumptions, estimate, CI, effect and source trail. Never substitute a different routine test and label it as the requested one.
-- For a hypothesis about a subgroup or covariate-adjusted contrast, do not present an unadjusted overall test as if it answered it. Create the real subset/adjustment, log it, and report reduced n or model assumptions.
-- If software is unavailable, try the other installed numeric interpreter or use another installed statistics environment; record the failure honestly if none can run. The package requirements and optional boundaries are in `references/methods.md`.
-- Additional human-readable synthesis may go in `/app/output/answer.md`; the machine truth stays in `result.json`, and all numbers in prose must match it.
-
-## Final response checklist
-
-- [ ] Actual input files were read; dataset IDs, source locations and SHA-256 provenance are present.
-- [ ] Missing/invalid/duplicate/outlier audit is reported, including zeros where none found; no silent deletion or imputation.
-- [ ] The primary design/estimand is named; paired/clustered data were not treated as independent groups.
-- [ ] Distribution and variance diagnostics were examined; the selected method, alternatives and limitations are explicit. Unverified independence is flagged.
-- [ ] Raw-unit estimate and CI, compatible effect size and CI, statistic/df/p are mutually consistent; p-values are not written as `p<0.05` when a numeric value exists.
-- [ ] Multiplicity adjustments name their family; exploratory results are not stated as confirmed effects.
-- [ ] Interpretation distinguishes statistical from practical/causal claims and reports remaining uncertainty.
-- [ ] `report.md`, cleaned table, row-quality evidence, `result.json` and any claimed figure exist and agree.
-- [ ] Every `output_contract` key is at top level of final `result.json`; `validate-output` reports `"valid": true` or the response honestly explains the missing/blocked item and partial status.
-
-Detailed formulas, decision rules, file schema, and recovery procedures: [methods](references/methods.md), [contract and outputs](references/contract-and-outputs.md), [plan schema](references/plan-schema.md), [troubleshooting](references/troubleshooting.md). A synthetic worked interface example is in `examples/minimal_demo/` and is explicitly **not** an official result.
+## Deliverables & Honest Limits
+- `/app/output/` contains `result.json`, `analysis_evidence.json`, `report.md`, `cleaned.csv`, `row_quality.csv`, `raw_snapshot.csv`, `descriptives.csv`, `posthoc.csv` (when k>=3), `assumptions.json`, `run.json`, `reproduce.py`, and `figures/*.svg`.
+- **Unsupported out-of-the-box**: mixed/longitudinal models, survival analysis, equivalence/TOST, multiple imputation, mediation, causal identification. Never silently substitute a routine test—state the boundary honestly or run an explicitly audited supplementary script when libraries permit.

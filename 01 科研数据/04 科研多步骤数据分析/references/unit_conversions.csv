@@ -1,0 +1,9 @@
+from_unit,to_unit,factor,note
+kg,g,1000.0,质量；仅在 case 明确要求目标单位时换算
+g,kg,0.001,质量
+MPa,kPa,1000.0,压力；仅在明确要求时换算
+kPa,MPa,0.001,压力
+cm,mm,10.0,长度
+mm,cm,0.1,长度
+L,mL,1000.0,体积
+percent,fraction,0.01,百分比转比例

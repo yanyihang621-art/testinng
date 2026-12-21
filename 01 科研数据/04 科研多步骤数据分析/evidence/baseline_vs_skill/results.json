@@ -1,0 +1,488 @@
+{
+ "generated_at": "2026-12-14T22:07:42",
+ "methodology": {
+  "baseline_condition": "evidence/baseline_vs_skill/baseline_adhoc.py（单文件一次性脚本，代表基础 Agent 的典型产出形态）",
+  "skill_condition": "scripts/run_analysis.py（本 Skill 的完整管线）",
+  "controls": "同一份输入、同一台机器、同一 Python、仅读输入目录；两边都用同一批合成/注入数据",
+  "not_claimed": "本实验不是平台白板，也不代表平台评分；平台用固定案例自行对照"
+ },
+ "datasets": [
+  {
+   "dataset": "iris_like",
+   "baseline": {
+    "rc": 0,
+    "seconds": 1.0,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 150 -> 150 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": false,
+     "图表": true,
+     "报告": true,
+     "规则表": false,
+     "行数账本": false,
+     "证据清单": false,
+     "result.json": false
+    },
+    "n_artifacts": 3,
+    "rows_in": 150,
+    "rows_out": 150,
+    "documented_dropped": 0,
+    "silent_loss": 0,
+    "report_numbers": 7,
+    "recomputable_numbers": 0,
+    "assumption_checks": 0,
+    "verifiable": false
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 1.62,
+    "status": "ok",
+    "anomaly_types": [],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": true,
+     "图表": true,
+     "报告": true,
+     "规则表": true,
+     "行数账本": true,
+     "证据清单": true,
+     "result.json": true
+    },
+    "n_artifacts": 8,
+    "rows_in": 150,
+    "rows_out": 150,
+    "documented_dropped": 0,
+    "silent_loss": 0,
+    "report_numbers": 21,
+    "recomputable_numbers": 21,
+    "assumption_checks": 8,
+    "verifiable": true
+   }
+  },
+  {
+   "dataset": "wine_like",
+   "baseline": {
+    "rc": 0,
+    "seconds": 0.95,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 178 -> 178 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": false,
+     "图表": false,
+     "报告": true,
+     "规则表": false,
+     "行数账本": false,
+     "证据清单": false,
+     "result.json": false
+    },
+    "n_artifacts": 2,
+    "rows_in": 178,
+    "rows_out": 178,
+    "documented_dropped": 0,
+    "silent_loss": 0,
+    "report_numbers": 4,
+    "recomputable_numbers": 0,
+    "assumption_checks": 0,
+    "verifiable": false
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 1.14,
+    "status": "ok",
+    "anomaly_types": [],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": true,
+     "图表": true,
+     "报告": true,
+     "规则表": true,
+     "行数账本": true,
+     "证据清单": true,
+     "result.json": true
+    },
+    "n_artifacts": 8,
+    "rows_in": 178,
+    "rows_out": 178,
+    "documented_dropped": 0,
+    "silent_loss": 0,
+    "report_numbers": 27,
+    "recomputable_numbers": 27,
+    "assumption_checks": 14,
+    "verifiable": true
+   }
+  },
+  {
+   "dataset": "concrete_like",
+   "baseline": {
+    "rc": 0,
+    "seconds": 0.95,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 1030 -> 1030 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": false,
+     "图表": false,
+     "报告": true,
+     "规则表": false,
+     "行数账本": false,
+     "证据清单": false,
+     "result.json": false
+    },
+    "n_artifacts": 2,
+    "rows_in": 1030,
+    "rows_out": 1030,
+    "documented_dropped": 0,
+    "silent_loss": 0,
+    "report_numbers": 4,
+    "recomputable_numbers": 0,
+    "assumption_checks": 0,
+    "verifiable": false
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 1.31,
+    "status": "ok",
+    "anomaly_types": [
+     "contract_absent",
+     "derived_group"
+    ],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": true,
+     "图表": true,
+     "报告": true,
+     "规则表": true,
+     "行数账本": true,
+     "证据清单": true,
+     "result.json": true
+    },
+    "n_artifacts": 8,
+    "rows_in": 1030,
+    "rows_out": 1030,
+    "documented_dropped": 0,
+    "silent_loss": 0,
+    "report_numbers": 33,
+    "recomputable_numbers": 33,
+    "assumption_checks": 16,
+    "verifiable": true
+   }
+  },
+  {
+   "dataset": "demo_messy",
+   "baseline": {
+    "rc": 0,
+    "seconds": 1.09,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 92 -> 0 rows, 未记录丢弃 92 行; artifacts: cleaned.csv, report.md"
+    ],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": false,
+     "图表": false,
+     "报告": true,
+     "规则表": false,
+     "行数账本": false,
+     "证据清单": false,
+     "result.json": false
+    },
+    "n_artifacts": 2,
+    "rows_in": 92,
+    "rows_out": 0,
+    "documented_dropped": 0,
+    "silent_loss": 92,
+    "report_numbers": 0,
+    "recomputable_numbers": 0,
+    "assumption_checks": 0,
+    "verifiable": false
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.89,
+    "status": "ok",
+    "anomaly_types": [
+     "type_mismatch"
+    ],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "artifacts": {
+     "清洗表": true,
+     "统计结果 JSON": true,
+     "图表": true,
+     "报告": true,
+     "规则表": true,
+     "行数账本": true,
+     "证据清单": true,
+     "result.json": true
+    },
+    "n_artifacts": 8,
+    "rows_in": 92,
+    "rows_out": 88,
+    "documented_dropped": 4,
+    "silent_loss": 0,
+    "report_numbers": 18,
+    "recomputable_numbers": 18,
+    "assumption_checks": 6,
+    "verifiable": true
+   }
+  }
+ ],
+ "exceptions": [
+  {
+   "scenario": "1_empty_table",
+   "expected_kind": "empty_table",
+   "baseline": {
+    "rc": 0,
+    "seconds": 0.98,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 0 -> 0 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "judgement": "静默装作成功"
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.08,
+    "status": "blocked",
+    "anomaly_types": [
+     "contract_absent",
+     "empty_table",
+     "self_check_failed"
+    ],
+    "verify_ok": false,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "judgement": "诚实降级（status=blocked，登记 3 类异常含 empty_table）"
+   }
+  },
+  {
+   "scenario": "2_missing_column",
+   "expected_kind": "missing_column",
+   "baseline": {
+    "rc": 0,
+    "seconds": 1.28,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 40 -> 40 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "judgement": "静默装作成功"
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.64,
+    "status": "partial",
+    "anomaly_types": [
+     "contract_absent",
+     "derived_group",
+     "missing_column"
+    ],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "judgement": "诚实降级（status=partial，登记 3 类异常含 missing_column）"
+   }
+  },
+  {
+   "scenario": "3_type_mismatch",
+   "expected_kind": "type_mismatch",
+   "baseline": {
+    "rc": 0,
+    "seconds": 1.03,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 60 -> 60 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "judgement": "静默装作成功"
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.3,
+    "status": "ok",
+    "anomaly_types": [
+     "contract_absent",
+     "type_mismatch"
+    ],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "judgement": "识别并登记（status=ok，含 type_mismatch）"
+   }
+  },
+  {
+   "scenario": "4_division_by_zero",
+   "expected_kind": "division_by_zero",
+   "baseline": {
+    "rc": 0,
+    "seconds": 1.01,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 40 -> 40 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "judgement": "静默装作成功"
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.4,
+    "status": "partial",
+    "anomaly_types": [
+     "contract_absent",
+     "division_by_zero"
+    ],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "judgement": "诚实降级（status=partial，登记 2 类异常含 division_by_zero）"
+   }
+  },
+  {
+   "scenario": "5_encoding",
+   "expected_kind": "encoding_error",
+   "baseline": {
+    "rc": 1,
+    "seconds": 0.15,
+    "stderr_tail": [
+     "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb7 in position 0: invalid start byte"
+    ],
+    "stdout_tail": [],
+    "judgement": "崩溃（未捕获异常）"
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.4,
+    "status": "ok",
+    "anomaly_types": [
+     "contract_absent",
+     "encoding_fallback"
+    ],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "judgement": "识别并登记（status=ok，含 encoding_error|encoding_fallback）"
+   }
+  },
+  {
+   "scenario": "6_db_failure",
+   "expected_kind": "db_connect_failed",
+   "baseline": {
+    "rc": 0,
+    "seconds": 0.98,
+    "stderr_tail": [],
+    "stdout_tail": [
+     "baseline done: 20 -> 20 rows, 未记录丢弃 0 行; artifacts: cleaned.csv, report.md"
+    ],
+    "judgement": "静默装作成功"
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.53,
+    "status": "blocked",
+    "anomaly_types": [
+     "contract_absent",
+     "db_connect_failed",
+     "derived_group"
+    ],
+    "verify_ok": true,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "judgement": "诚实降级（status=blocked，登记 3 类异常含 db_connect_failed）"
+   }
+  },
+  {
+   "scenario": "7_permission",
+   "expected_kind": "permission_denied",
+   "baseline": {
+    "rc": 1,
+    "seconds": 0.0,
+    "stderr_tail": [
+     "FileNotFoundError: [WinError 3] 系统找不到指定的路径。: '[TEMP]\\\\inj\\\\permission\\\\blocker.txt\\\\out_baseline'"
+    ],
+    "stdout_tail": [],
+    "no_output_dir": true,
+    "judgement": "崩溃（未捕获异常）"
+   },
+   "skill": {
+    "rc": 0,
+    "seconds": 0.07,
+    "status": "blocked",
+    "anomaly_types": [
+     "contract_absent",
+     "derived_group",
+     "permission_denied",
+     "self_check_failed",
+     "unexpected_error"
+    ],
+    "verify_ok": false,
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "judgement": "诚实降级（status=blocked，登记 5 类异常含 permission_denied）（产物目录不可写，result.json 未能落盘，见内存状态）"
+   }
+  }
+ ],
+ "totals": {
+  "artifacts": {
+   "baseline": 9,
+   "skill": 32,
+   "max": 32
+  },
+  "silent_loss_rows": {
+   "baseline": 92,
+   "skill": 0
+  },
+  "recomputable_numbers": {
+   "baseline": 0,
+   "skill": 99
+  },
+  "assumption_checks": {
+   "baseline": 0,
+   "skill": 44
+  },
+  "verifiable_runs": {
+   "baseline": 0,
+   "skill": 4
+  },
+  "seconds": {
+   "baseline": 3.99,
+   "skill": 4.96
+  },
+  "honest_degradation": {
+   "baseline": 0,
+   "skill": 5,
+   "scenarios": 7
+  },
+  "crashes": {
+   "baseline": 2,
+   "skill": 0
+  },
+  "silent_success": {
+   "baseline": 5,
+   "skill": 0
+  },
+  "manual_intervention_scenarios": {
+   "baseline": 7,
+   "skill": 0,
+   "scenarios": 7
+  },
+  "code_lines": {
+   "baseline": 130,
+   "skill": 5248
+  }
+ }
+}

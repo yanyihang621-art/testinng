@@ -1,51 +1,25 @@
-# 提交说明 — StatAudit（证据优先的科研统计分析 Skill）
+# 统计分析与结果解读（v8.0）— 提交说明
 
-> 本文件说明作品的问题、用法与已验证效果。所有数值均来自实际运行；本地合成验证与公开练习数据冒烟不等于官方固定案例得分。正式分数和对照结果由 Playground 平台生成，不在提交材料中编造。
+## 好任务
 
-## 好任务：解决“有数字，却不可复核、不可解释”的真实问题
+科研人员在整理实验测量记录、化工/材料性能数据库、生态观测与临床随访表时，最容易出问题的往往不是“算不出 p 值”，而是数字背后的统计纪律：缺失值与非法字符被当 0 或静默删除、完全重复行与异常值未单独建账、整数编码的类别字段（如品种/分组编号 `1/2/3`）被误作连续变量、三组数据误用两样本 t 检验、未检假设与多重比较校正、只报 p 值不给原单位置信区间与效应量、将相关性夸大为因果性，以及 SQLite 只读查询缺少安全边界与复现溯源。本 Skill 聚焦「描述统计、推断统计、效应量、置信区间与受限科学解读」，面向 CSV/TSV/JSON/只读 SQLite 表格数据，不负责实验前样本量设计、缺失值插补或因果推断。
 
-科研表格往往含缺失、非法数值文本、重复记录、尾部异常值、单位不明和不同分组/配对设计。直接让通用脚本算均值或 t 检验，容易出现把缺失当 0、静默整行删除、把三组塞进两样本检验、不看假设、只报 p 值、把统计显著写成证明因果等问题。
+## 好作品
 
-本题要求在 Concrete、Iris、Wine 等真实固定科研数据上做到：先读字典与约束，再清洗、统计、选图、保留代码/原始值和异常说明，最终提交可被 Agent 调用的 Skill。它值得做，因为可核验的过程、正确的估计与不确定性，和“得出一个显著数字”同样重要；一个把口径、假设、效应量、区间和失败条件留在结果里的轻量工具，比一次性答案更能复用。
+本 Skill 采用「精简四步闭环 + 零强制第三方依赖（自动利用 NumPy/SciPy 加速）」的证据优先架构（入口 [SKILL.md](SKILL.md)，详尽方法与契约规范见 [references/methods-and-contract.md](references/methods-and-contract.md)）：
 
-## 好作品：StatAudit 的流程、接口与边界
+1. **只读发现与契约解析（`scripts/stat_runner.py inspect`）**：自动嗅探编码与分隔符，读取 CSV/TSV/JSON/JSONL 及只读 SQLite（`mode=ro` + `PRAGMA query_only=ON` + Authorizer 白名单，拦截写操作/多语句/注释与非白名单 PRAGMA），输出字段角色（自动识别整数编码分类变量）与 `output_contract` 必填清单。
+2. **四独立台账审计 + 12 类统计方法引擎（`scripts/stat_runner.py analyze`）**：
+   - 将缺失值、非法数值文本、精确重复行（默认 `retain` 并自动附带 `drop_exact` 双敏感性对照）与离群值（Tukey 1.5×IQR + Modified-Z ≥ 3.5，`flag_and_retain`）分别记账，输出 `raw_snapshot.csv`、`cleaned.csv`、`row_quality.csv`、`descriptives.csv`、`assumptions.json`；
+   - 支持从 `case.json` 或 `--plan` 读取预声明分析计划与安全 AST 派生列（`bin` / `ratio` / `expr`，禁 `eval()` 与幂运算 DoS），无计划时运行公开声明的 `auto_exploratory` 筛查；
+   - 内置 12 类推断方法（`welch_t`、`student_t`、`mann_whitney`、`anova`、`welch_anova`、`kruskal`、`paired_t`、`wilcoxon`、`pearson`、`spearman`、`chi_square`、`fisher`、`ols`），提供原单位估计与 CI、兼容效应量、族内 Holm 多重校正、OLS 的 HC3 稳健标准误 / Cook's D > `4/n` 剔除敏感性 / Ramsey RESET-2 线性诊断，以及带嵌入 `data_hash` 的 `y=0` 锚定纯标准库 SVG 图表与可复跑 `run.json` / `reproduce.py`。
+3. **独立从源重算验真（`scripts/verify_recompute.py`）**：直接重读原始数据文件与只读 SQLite，独立核对源文件 SHA-256、样本量、统计量、p 值、Holm 校正与 SVG 内嵌数据哈希，拒绝任何篡改或口径漂移。
+4. **原子化契约收口（`finalize` + `validate-output`）**：将所有原始 `output_contract` 顶层字段与真实 `case_id` 无损映射并校验，未解字段诚实保持 `partial`。
 
-**定位**：`SKILL.md`（安装名 `weekly-skill`）是入口，实际计算在 `scripts/statlab.py` 与 `scripts/statcore.py`。仅依赖 Python ≥3.10、NumPy、SciPy；matplotlib 可选用于图形，不需要网络或数据库服务。没有内置任何官方题目的数据、答案或分数。
+## 好效果
 
-**调用流程**
+全部验证基于离线合成科研数据集与对抗测试夹具完成（未接触隐藏评测素材，不编造线上分数）：
 
-1. `inspect` 读取真实 CSV/TSV、JSON/JSONL、内联 JSON 表、SQLite 表/视图及清单中单条只读 SELECT/WITH 查询，输出来源、哈希、字段类型、单位与缺失概况。
-2. 若运行时 `case.json` 直接给出 `analysis_plan`/`analysisPlan`，`analyze` 自动把它编译成确认性计划（组间、相关、配对、回归、分类关联；保留显式方法名），并执行清单里的 `derive` 分箱/比值/表达式与 `group_order`。清单没有计划而题面有明确主问题时，Agent 按真实列名写 `plan.json` 再运行；计划只含操作，不含数据或答案。完全没有计划时才是广谱探索性筛查。
-3. 引擎逐列报告缺失、非法数值、精确重复组与 Tukey/改进 z 尾部候选。默认保留并标记，只有可说明来源的精确重复才选 `drop_exact`。每个分析单独报告有效 n、排除数与原因，缺失不补零、不插补、不自动删异常值。
-4. 先做正态性与方差诊断，再按公开、在看 p 值之前固定的规则选择方法；同时给出其他适用方法的敏感性结果。两组/多组/配对、相关、列联表与 OLS 均返回原始单位估计、区间、标准化效应、方向、假设与有边界的解释。
-5. 生成 `result.json`（机器可读完整证据）、`report.md`（科研人员可读表与解释）、`cleaned*.csv`、原始快照、逐行质量台账及适用的 PNG/SVG 图。引擎会从已计算证据出发，对无歧义的常见 `output_contract` 字段做保守自动映射并记录 `auto_mapping_basis`；Agent 核对语义、覆盖任务特有或仍有歧义的字段，再按需运行 `finalize` 与 `validate-output`，不把未经核对的自动映射当作已确认结论。
-
-**核心能力**
-
-- 描述统计：n、均值、样本 SD、SEM、均值 t 区间、分位数/中位数、IQR、偏度、峰度、MAD、CV；分类频数。
-- 两组独立：Student、Welch、Mann–Whitney；均值差区间、Cohen d/Hedges g 及区间、秩二列相关、Hodges–Lehmann 位移。
-- 多组：经典 ANOVA（η²、ω² 及 bootstrap 区间）、Welch ANOVA、Kruskal–Wallis（秩 ε²）；对应 Tukey HSD、Games–Howell、Dunn+Holm，另有 Welch 两两 Holm 敏感性；自动跨结局与跨相关对记录 Holm/BH 家族。
-- 配对：配对 t、Cohen dz、Wilcoxon 符号秩及匹配秩二列相关；不同/不明单位会警告。
-- 相关/分类：Pearson r、Spearman ρ、置信区间与多重校正；卡方、小样本 2×2 Fisher 精确检验、优势比、Cramér V。
-- 探索性 OLS：原始单位斜率/区间、R²/调整 R²、总体 F、残差正态、Breusch–Pagan、VIF、条件数；强调观察性关联、多重共线性与不自行逐步挑选变量。
-- 可靠性：固定随机种子、分层/配对重采样、显式不可用/退化结果、JSON 禁用 NaN/Infinity、每条 SQL 失败原样记录、不伪造软件状态或科学数据。
-
-**适用边界**：小样本组比较、独立组/真实配对、横断面关联与线性回归诊断。不是实验设计、样本量/效能估算、论文代写工具；不把秩检验自动等同中位数检验，不把均值区间说成个体范围，不宣称统计显著等于实际重要或因果。复杂设计（生存、混合模型、多重插补、聚类/纵向、正式等价性/非劣效、干预因果识别等）必须用相应方法，不能用内置标准流程冒充。
-
-详细说明见 [SKILL.md](SKILL.md)、[方法参考](references/methods.md)、[契约与字段](references/contract-and-outputs.md)、[计划模式](references/plan-schema.md)。最小合成调用示例见 [examples/minimal_demo](examples/minimal_demo/README.md)，其中数据与输出均明确标为合成示意，不是正式答案。
-
-## 好效果：可复验的工程证据与诚实的对照说明
-
-### 本地实际验证
-
-- **独立数值核对**：开发测试以 SciPy 1.18.1、statsmodels 0.15.0 和闭式公式交叉核对统计量、自由度、p 值、区间、效应量、Tukey、Welch ANOVA、OLS 系数/SE/t/p、VIF 与 Breusch–Pagan，共 **90 项，90 项通过**。实现代码与开发测试分离；测试不在运行必需资源内，也不随正式评测案例输出。
-- **端到端合成测试全部通过**：① 18 行脏 CSV（2 条额外精确重复、缺失分数、非法体重文本、明显尾部候选）默认保留并标记 10 张图、4 个分析、重复运行机器证据完全一致；② 显式 `drop_exact` 后主视图 16 行、原始审计仍 18 行，5 个计划操作成功，常见契约自动映射与显式回填、错误 `case_id` 拒绝、回填后校验均通过；③ SQLite 发现 2 个真实表与 1 个只读查询结果，故意写错的查询被记录为失败而不产生假结果；④ 60 行纯数值材料触发 OLS 与 3 对相关及图；⑤ 内联 JSON 行识别 27 条；⑥ 常量/过小样本给 `insufficient_evidence`、整体 `partial`、无崩溃；⑦ 无表输入给 `insufficient_evidence`、零 p 值/零假结果。清单适配另以公开 Iris/Concrete 快照冒烟：清单内 `analysis_plan`、派生年龄分箱、列名解析与常见契约字段自动映射均通过。SQLite/CSV 双来源冒烟正确选中数据库表并完成 Welch ANOVA 与契约自动映射；另一次故意请求“数值结局与字符串记录号”的相关分析被如实判为 `insufficient_evidence`、整体保持 `partial`，没有把标识符当数值硬算。上述均为开发验证，不将这些公开数据冒烟冒充官方固定案例得分。
-- **规模冒烟**：在本地使用公开 Iris（150×5，含标签）、Wine（178×14，补回公开列名）与 Concrete（1030×9）数据练习。Wine 仅单文件输入时，13 个分组分析全部 `ok`、12 个图件、0 分析错误，默认 1500 次 bootstrap 的本地运行约 17 秒；Concrete 的探索 OLS 成功给出 8 个预测项与 R²≈0.6155；Iris 4 个分组分析均可计算。以上是工程鲁棒性检查，不是官方固定案例评分。公开冒烟数据不纳入提交资源。
-
-### 与“直接套默认检验”的差异（合成对照）
-
-在脏合成 CSV 上，如果把非法体重文本强行转成数值、把缺失当零、保留重复且直接对明显非正态的分数三组套经典 ANOVA，会把极端观测和异方差问题掩盖：本工具诊断组 C 的 Shapiro–Wilk p≈4.20e-4、偏度≈2.23，按预先规则选 Kruskal–Wallis：H=7.155，df=2，p≈0.02795；经典 ANOVA 仅为敏感性结果（F≈0.478，p≈0.630）。这不是说小 p 的检验“更好”，而是说明同一脏数据会因是否尊重假设而得到不同证据；工具必须把两者、原因与 n 放在一起，避免照着默认输出写结论。对体重数据，它同时报告经典 ANOVA、效应区间与 Tukey 两两结果，并保留“mid”非法值台账，而不是静默丢弃。
-
-### 官方对照与评分
-
-题目说明的公平对照为：相同固定案例、相同工具权限，分别运行基础 Agent 与加载本 Skill 的 Agent，每个条件三次；白板/平台负责比较，本仓库不能也不自行声称这些对照的结果。正式提交后，以 Playground 返回的本次得分与评语为准；本地“90 项通过”和合成案例失败条件覆盖是工程可验证性证据，不替代外部验证，也不自报官方分数。本地副本已隐去原链接。
+- **离线回归与集成单测（`tests/test_stat_v8.py`）**：覆盖 4 独立质量台账、精确重复双敏感性、整数编码类别变量自动识别、12 类统计方法与越权方法拦截（3 组拒用 `welch_t`、3×3 拒用 `fisher`）、安全 AST `derive`（分箱/比值/表达式及 `eval`/幂拦截）、SQLite 只读安全沙箱拦截 `DROP`/`INSERT`/注释/堆叠语句、OLS HC3 + Cook's D + RESET-2、`verify_recompute.py` 独立复算与篡改拦截、以及 `finalize` / `validate-output` 动态契约闭环，100% 通过（0 失败、0 跳过）。
+- **离线消融对抗基准（`benchmarks/run_ablation.py`）**：对比「缺失填 0 / 无校正 / 未检假设」朴素基线与本引擎在脏数据、重复行、小样本非正态、异方差三组、SQLite 注入防护与独立复算六大维度的确定性防错能力，全部探针 100% PASS。
+- **已知限制**：不内置混合效应/纵向模型、生存分析、等效性检验（TOST）与多重插补；无 `scipy` 时部分精确分布回退至数值近似并记录在 `run.json` 中；表格数值本身无法证明观测独立性，需由研究者结合实验设计复核。

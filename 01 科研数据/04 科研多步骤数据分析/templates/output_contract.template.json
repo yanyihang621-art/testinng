@@ -1,0 +1,15 @@
+{
+  "_note": "输出契约字段清单模板；case.json 可写这个数组，或写对象/别名字段；mda_case.py 会按别名映射并报告 unresolved。",
+  "output_contract": [
+    "case_id",
+    "cleaned_table",
+    "statistics",
+    "figures",
+    "report",
+    "rules",
+    "evidence",
+    "anomalies",
+    "uncertainty",
+    "row_counts"
+  ]
+}

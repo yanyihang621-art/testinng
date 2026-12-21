@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/multistep-sci-data-analysis/result.schema.json",
+  "title": "mda result.json (top-level contract)",
+  "type": "object",
+  "required": ["schema", "case_id", "status", "summary", "row_counts", "contract",
+               "anomalies", "rules", "cleaned_table", "statistics", "figures",
+               "report", "evidence", "uncertainty", "checks"],
+  "properties": {
+    "schema": {"type": "string", "const": "mda-result/1.0"},
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["ok", "partial", "blocked", "failed"]},
+    "summary": {"type": "string"},
+    "analysis_goal": {
+      "type": "object",
+      "properties": {
+        "target": {"type": ["string", "null"]},
+        "target_method": {"enum": ["declared", "task_text", "inferred",
+                                   "fallback_last_numeric", "none"]},
+        "target_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "groups": {"type": "array", "items": {"type": "string"}},
+        "candidates": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": true
+    },
+    "cleaned_table": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"},
+        "rows": {"type": "integer", "minimum": 0},
+        "columns": {"type": "array"},
+        "n_columns": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "statistics": {
+      "type": "object",
+      "properties": {
+        "descriptive": {"type": "object"},
+        "comparisons": {"type": "array", "items": {
+          "type": "object",
+          "properties": {
+            "decision": {"type": "object"},
+            "effect_size": {"type": ["number", "null"]},
+            "p": {"type": ["number", "null"]}
+          },
+          "additionalProperties": true
+        }},
+        "correlation": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chart_id", "type"],
+        "properties": {
+          "chart_id": {"type": "string"},
+          "type": {"type": "string"},
+          "title": {"type": "string"},
+          "reason": {"type": "string"},
+          "status": {"enum": ["ok", "error", "skipped"]},
+          "files": {"type": "object"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"},
+        "numbers_path": {"type": "string"},
+        "n_numbers": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "priority", "action"],
+        "properties": {
+          "rule_id": {"type": "string"},
+          "priority": {"type": "string", "pattern": "^P[0-9]+$"},
+          "column": {"type": ["string", "null"]},
+          "action": {"type": "string"},
+          "rows_affected": {"type": "integer", "minimum": 0},
+          "rationale": {"type": "string"},
+          "evidence": {"type": "object"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "row_counts": {
+      "type": "object",
+      "required": ["input_rows", "output_rows", "dropped_rows", "conserved"],
+      "properties": {
+        "input_rows": {"type": "integer", "minimum": 0},
+        "output_rows": {"type": "integer", "minimum": 0},
+        "dropped_rows": {"type": "integer", "minimum": 0},
+        "conserved": {"type": "boolean"},
+        "ledger_stages": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "anomalies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "severity", "handling"],
+        "properties": {
+          "type": {"type": "string"},
+          "severity": {"enum": ["blocking", "degrading", "informational"]},
+          "message": {"type": "string"},
+          "handling": {"type": "string"},
+          "column": {"type": ["string", "null"]},
+          "stage": {"type": ["string", "null"]},
+          "detail": {"type": "object"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "target_inference_confidence": {"type": "number"},
+        "assumption_checks": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "contract": {
+      "type": "object",
+      "required": ["required", "fields", "resolved", "unresolved"],
+      "properties": {
+        "required": {"type": "array"},
+        "fields": {"type": "object"},
+        "resolved": {"type": "array"},
+        "unresolved": {"type": "array"}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "manifest": {"type": "string"},
+        "input_sha256": {"type": "object"},
+        "input_snapshots": {"type": "array", "items": {"type": "object"}},
+        "raw_snapshot_dir": {"type": ["string", "null"]},
+        "ledger": {"type": "string"},
+        "statistics": {"type": "string"},
+        "datasets": {"type": "string"},
+        "verification": {"type": ["string", "object"]},
+        "checkpoints": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "raw_snapshot": {
+      "type": "object",
+      "required": ["dir", "n_files", "all_match_source", "files"],
+      "properties": {
+        "dir": {"type": ["string", "null"]},
+        "n_files": {"type": "integer", "minimum": 0},
+        "n_attempted": {"type": "integer", "minimum": 0},
+        "all_match_source": {"type": "boolean"},
+        "verification": {"enum": ["verified", "not_verified", "failed"]},
+        "note": {"type": ["string", "null"]},
+        "files": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": true
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "status"],
+        "properties": {
+          "check": {"type": "string"},
+          "status": {"enum": ["pass", "fail", "skip"]},
+          "detail": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "field_dictionary": {"type": "array", "items": {"type": "object"}},
+    "alignment": {"type": "object"},
+    "versions": {"type": "object"},
+    "input": {"type": "object"},
+    "log": {"type": "string"},
+    "code": {"type": "array"}
+  },
+  "additionalProperties": true
+}

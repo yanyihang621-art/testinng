@@ -1,0 +1,20 @@
+token,meaning,auto_treated_as_missing,note
+"",空字符串,true,README: mda_io.NA_TOKENS
+na,NA,true,大小写不敏感
+n/a,N/A,true,大小写不敏感
+n.a.,n.a.,true,大小写不敏感
+nan,NaN,true,数值解析前的缺失标记
+null,null,true,不把字符串 null 当值
+none,None,true,不把字符串 none 当值
+nil,nil,true,大小写不敏感
+missing,missing,true,大小写不敏感
+-,短横线,true,单个短横线
+--,双短横线,true,空占位
+?,问号,true,未知占位
+#n/a,#N/A,true,电子表格错误值
+<na>,<NA>,true,常见导出占位
+未测,未测,true,中文缺失标记
+无,无,true,中文缺失标记
+空,空,true,中文缺失标记
+n/a.,N/A.,true,带句点写法
+-999,数值哨兵,false,不在 NA_TOKENS 中；若业务确认是缺失码，需在报告/异常中显式说明，不能默认为缺失

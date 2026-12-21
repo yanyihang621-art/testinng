@@ -1,0 +1,33 @@
+{
+ "_comment": "最小调用示例。配套数据由 examples/make_demo_data.py 现场生成：python examples/make_demo_data.py --out /tmp/mda_demo，即得 /tmp/mda_demo/demo/input/（case.json + task.md + measurements.csv）。本文件是该 case.json 的等价副本，便于阅读。",
+ "case_id": "demo-messy-92",
+ "title": "演示用脏数据（90+2 行）",
+ "task": "对 measurements.csv 做清洗与分组比较：比较 A/B/C 三组在 length_mm 上的差异，给出描述统计、检验前提、图表与可回算报告。",
+ "datasets": [
+  {
+   "name": "measurements",
+   "path": "measurements.csv",
+   "role": "primary",
+   "target": "length_mm",
+   "group_by": "group"
+  }
+ ],
+ "constraints": {
+  "domain_rules": {
+   "length_mm": {"min": 0},
+   "mass_g": {"min": 0}
+  }
+ },
+ "output_contract": {
+  "case_id": "案例编号",
+  "cleaned_table": "清洗后的表",
+  "statistics": "统计结果",
+  "figures": "图表",
+  "report": "报告",
+  "rules": "清洗规则表",
+  "evidence": "证据链",
+  "anomalies": "异常说明",
+  "uncertainty": "不确定性",
+  "row_counts": "行数统计"
+ }
+}

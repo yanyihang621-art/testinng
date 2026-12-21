@@ -1,0 +1,38 @@
+{
+  "_note": "图表计划模板；实际图型由 mda_viz.py 按目标/分组/数据形态选择，reason 写入 figures[].reason。",
+  "figures": [
+    {
+      "figure_id": "F1",
+      "purpose": "target_distribution",
+      "chart": "histogram",
+      "x": "petal_length",
+      "group": "species",
+      "title": "Target distribution by group",
+      "reason": "展示目标变量分布与分组位置"
+    },
+    {
+      "figure_id": "F2",
+      "purpose": "group_comparison",
+      "chart": "boxplot_by_group",
+      "x": "species",
+      "y": "petal_length",
+      "title": "Target by group",
+      "reason": "比较各组分布与中位数差异"
+    },
+    {
+      "figure_id": "F3",
+      "purpose": "relationship_with_target",
+      "chart": "scatter",
+      "x": "sepal_width",
+      "y": "petal_length",
+      "group": "species",
+      "title": "Relationship with target",
+      "reason": "观察目标与连续变量的关系（仅相关，不作因果）"
+    }
+  ],
+  "export": {
+    "svg": true,
+    "png": "if_matplotlib_available",
+    "dpi": 150
+  }
+}
