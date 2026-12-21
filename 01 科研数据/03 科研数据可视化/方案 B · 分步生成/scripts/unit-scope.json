@@ -1,0 +1,60 @@
+{
+  "_readme": "单位证据表。只在这里登记“来源真的声明过量纲”的东西；没登记就一律按“未声明单位”处理，图上不许凭空标物理单位。",
+  "column_name_patterns": [
+    {"regex": "\\((?P<unit>kg in a m\\^?3 mixture|kg/m\\^?3|kg/m³|kg m-3)\\)", "unit": "kg/m³", "why": "UCI Concrete 原表头把量纲写在括号里"},
+    {"regex": "\\((?P<unit>MPa[^)]*)\\)", "unit": "MPa", "why": "UCI Concrete 强度列的括号里写着 MPa, megapascals"},
+    {"regex": "\\((?P<unit>day|days)\\)", "unit": "day", "why": "UCI Concrete 龄期列写 day"},
+    {"regex": "\\((?P<unit>cm)\\)", "unit": "cm"},
+    {"regex": "\\((?P<unit>mm)\\)", "unit": "mm"},
+    {"regex": "\\((?P<unit>°C|degC|Celsius)\\)", "unit": "°C"},
+    {"regex": "\\((?P<unit>%)\\)", "unit": "%"}
+  ],
+  "families": [
+    {
+      "name": "concrete",
+      "title": "UCI Concrete Compressive Strength",
+      "attribution": "UCI Machine Learning Repository, Concrete Compressive Strength (Yeh 1998)",
+      "declared_rows": 1030,
+      "min_signatures": 2,
+      "signatures": ["cement", "blast furnace slag", "fly ash", "superplasticizer",
+                     "coarse aggregate", "fine aggregate", "compressive strength"],
+      "units_declared": true,
+      "columns": {
+        "cement": "kg/m³",
+        "blast furnace slag": "kg/m³",
+        "fly ash": "kg/m³",
+        "water": "kg/m³",
+        "superplasticizer": "kg/m³",
+        "coarse aggregate": "kg/m³",
+        "fine aggregate": "kg/m³",
+        "age": "day",
+        "compressive strength": "MPa"
+      }
+    },
+    {
+      "name": "iris",
+      "title": "Iris (bezdek 变体)",
+      "attribution": "UCI Machine Learning Repository, Iris; 取自 bezdek 更正版本",
+      "declared_rows": 150,
+      "min_signatures": 2,
+      "signatures": ["sepal", "petal", "species", "class"],
+      "units_declared": true,
+      "columns": {
+        "sepal": "cm", "petal": "cm",
+        "sepal_length": "cm", "sepal_width": "cm",
+        "petal_length": "cm", "petal_width": "cm"
+      }
+    },
+    {
+      "name": "wine",
+      "title": "UCI Wine",
+      "attribution": "UCI Machine Learning Repository, Wine (Forina 1991)",
+      "declared_rows": 178,
+      "min_signatures": 2,
+      "signatures": ["alcohol", "malic", "ash", "flavanoids", "proline"],
+      "units_declared": false,
+      "columns": {},
+      "note": "原始数据集未逐列声明量纲，因此本包对 Wine 的任何列都不标物理单位（只标变量名）"
+    }
+  ]
+}

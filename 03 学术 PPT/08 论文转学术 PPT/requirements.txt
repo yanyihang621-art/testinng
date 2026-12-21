@@ -1,0 +1,4 @@
+python-pptx>=1.0.2,<1.1
+PyMuPDF>=1.24.3,<2
+Pillow>=10,<13
+jsonschema[format-nongpl]>=4.22,<5

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/research-figure-forge/result.schema.json",
+  "title": "research-figure-forge result.json (top-level contract + R2 extensions)",
+  "type": "object",
+  "required": ["schema", "version", "case_id", "status", "figure_paths", "caption",
+               "chart", "encoding", "readability", "export", "sources",
+               "verification", "warnings", "uncertainty", "contract_fields"],
+  "properties": {
+    "schema": {"type": "string", "const": "viz-result/v1"},
+    "version": {"type": "string"},
+    "case_id": {"type": ["string", "null"]},
+    "status": {"enum": ["ok", "partial", "blocked"]},
+    "primary_result": {"type": "string"},
+    "caption": {"type": "string"},
+    "figure_paths": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string"}
+        }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "properties": {
+        "type": {"type": ["string", "null"]},
+        "reason": {"type": ["string", "null"]},
+        "proposed_by_rules": {"type": ["string", "null"]},
+        "rejected": {"type": "array"},
+        "forbidden": {"type": "array"}
+      },
+      "additionalProperties": true
+    },
+    "encoding": {"type": "object"},
+    "readability": {"type": "object"},
+    "export": {"type": "object"},
+    "sources": {"type": "array", "items": {"type": "object"}},
+    "provenance": {"type": ["object", "null"]},
+    "statistics": {"type": "object"},
+    "n": {"type": "object"},
+    "quality_issues": {"type": "array"},
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": {"enum": ["ok", "partial", "blocked"]},
+        "checks_passed": {"type": ["integer", "null"]},
+        "checks_total": {"type": ["integer", "null"]},
+        "checks_skipped": {"type": ["integer", "null"]},
+        "failed_hard": {"type": "array"},
+        "failed_soft": {"type": "array"},
+        "file": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "object"}},
+    "environment": {"type": "object"},
+    "status_policy": {"type": "object"},
+    "contract_fields": {"type": "array", "items": {"type": "object"}},
+    "contract_field_values": {"type": "object"},
+    "missing_information": {"type": "array"},
+    "renamed_contract_fields": {"type": "array"},
+    "changes": {"type": "array"},
+    "spec_source": {"type": ["string", "null"]},
+    "task_spec_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "basis", "assumed"],
+        "properties": {
+          "name": {"type": "string"},
+          "value": {},
+          "basis": {"type": "string"},
+          "assumed": {"type": "boolean"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "baseline_comparison": {
+      "type": "object",
+      "properties": {
+        "baseline": {"type": "object"},
+        "chosen": {"type": "object"},
+        "comparison": {"type": "object"},
+        "verification": {"type": "object"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "format_gaps": {
+      "type": "object",
+      "properties": {
+        "requested": {"type": "array", "items": {"type": "string"}},
+        "delivered": {"type": "array", "items": {"type": "string"}},
+        "missing": {"type": "array", "items": {"type": "string"}},
+        "format_complete": {"type": "boolean"},
+        "export_settings": {"type": "object"},
+        "advisory_checks": {"type": "array"},
+        "skipped_checks": {"type": "array"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "layout_adjustment": {
+      "type": "object",
+      "properties": {
+        "needed": {"type": "boolean"},
+        "auto_applied": {"type": "boolean"},
+        "evidence": {"type": "object"},
+        "recommendations": {"type": "array", "items": {"type": "string"}},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "missing_zero_tracking": {
+      "type": "object",
+      "description": "R4: 仅数据含真实零时出现的空单元格/缺失 vs 真实零逐列台账",
+      "properties": {
+        "schema": {"type": "string", "const": "viz-missing-zero/v1"},
+        "active": {"type": "boolean"},
+        "policy": {"type": "object"},
+        "dataset_totals": {"type": ["object", "null"]},
+        "dataset_columns": {"type": ["object", "null"]},
+        "chart_totals": {"type": ["object", "null"]},
+        "chart_used_columns": {"type": ["object", "null"]},
+        "columns_with_both": {"type": "array", "items": {"type": "string"}},
+        "visual_encoding": {"type": ["object", "null"]},
+        "line_gaps": {"type": ["integer", "null"]},
+        "line_segments": {"type": ["integer", "null"]},
+        "zero_points_drawn": {"type": ["integer", "null"]},
+        "dropped_rows": {"type": ["object", "null"]},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

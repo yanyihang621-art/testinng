@@ -1,0 +1,16 @@
+{
+  "case_id":"demo-vibration","audience":"实验组同事","duration_minutes":3,"slide_count":3,
+  "sources":{
+    "method":{"file":"bench.txt","locator":"方法"},
+    "data":{"file":"readings.csv","locator":"表 1，A–C 行"},
+    "scope":{"file":"bench.txt","locator":"适用范围"}
+  },
+  "slides":[
+    {"existing":1,"seconds":45,"role":"问题与比较设计","claim":"同一转速下比较三个测点。","refs":["method"]},
+    {"existing":2,"seconds":90,"role":"主要结果","claim":"在本次配对比较中，三个测点加垫后的读数均较低。","refs":["method","data"],
+     "reason":"把结果标题的比较条件写明，保留原文字格式、图表及讲稿。",
+     "links":[{"id":3,"refs":["data"],"detail":"类别为测点，两系列按原 CSV 列名绑定；单位 m/s²。"},{"id":4,"refs":["method","data"]}],
+     "edits":[{"kind":"replace_run","id":2,"run":[0,0],"before":"三个测点的振动读数均下降","after":"加垫后，三个测点的振动读数均下降","refs":["data"]}]},
+    {"existing":3,"seconds":45,"role":"解释与限制","claim":"证据来自一次配对比较。","refs":["method","scope","data"]}
+  ]
+}

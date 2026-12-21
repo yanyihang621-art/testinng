@@ -1,0 +1,14 @@
+{
+  "case_id": "demo-wide-synthetic-01",
+  "data_file": "data.csv",
+  "goal": "correlation",
+  "output_contract": {
+    "figure_paths": null,
+    "figure_code": null,
+    "caption": null,
+    "chart_type": null,
+    "readability_report": null,
+    "uncertainties": null
+  },
+  "_example_note": "示例（不是平台固定案例的答案）：宽表 + 分组列的输入形态，用来演示相关热图与散点两条路径。数据是用固定随机种子生成的合成表（60 行），与任何真实实验无关；列名借用了一个公开数据集的列名只是为了测试'来源未声明量纲'这条分支，数值不是该数据集的内容。"
+}

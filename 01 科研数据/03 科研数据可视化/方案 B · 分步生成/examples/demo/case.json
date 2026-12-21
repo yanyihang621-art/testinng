@@ -1,0 +1,13 @@
+{
+  "case_id": "demo-synthetic-01",
+  "data_file": "data.csv",
+  "output_contract": {
+    "figure_paths": null,
+    "figure_code": null,
+    "caption": null,
+    "chart_type": null,
+    "readability_report": null,
+    "uncertainties": null
+  },
+  "_example_note": "示例（不是平台固定案例的答案）：只演示 case.json 的写法与整条链的输入形态。数据是 run 时用固定随机种子生成的合成表（45 行，3 组，3 处缺失），与任何真实实验无关。"
+}

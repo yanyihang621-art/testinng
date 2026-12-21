@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "REPLACE_WITH_CASE_ID",
+  "data": {
+    "kind": "sqlite",
+    "path": "raw/data.db",
+    "table": "REPLACE_WITH_TABLE_NAME",
+    "delimiter": ","
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "type": "bar",
+      "x": "REPLACE_GROUP_COLUMN",
+      "y": "REPLACE_NUMERIC_COLUMN",
+      "panel": "A",
+      "xlabel": "Group",
+      "ylabel": "Value",
+      "xunit": "",
+      "yunit": "REPLACE_UNIT",
+      "errorbar": "sd",
+      "log_x": false,
+      "log_y": false,
+      "source": "REPLACE_DATASET_NAME"
+    }
+  ],
+  "export": {
+    "dpi": 300,
+    "width_in": 3.5,
+    "height_in": 2.6,
+    "svg": true
+  }
+}

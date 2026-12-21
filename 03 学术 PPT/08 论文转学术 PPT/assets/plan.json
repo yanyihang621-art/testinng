@@ -1,0 +1,43 @@
+{
+  "case_id":"demo-vibration",
+  "audience":"实验组同事","duration_minutes":3,"slide_count":3,
+  "sources":{
+    "method":{"file":"bench.txt","locator":"方法，第 1–2 句"},
+    "data":{"file":"readings.csv","locator":"表 1，A–C 三行，原底座与加橡胶垫两列"},
+    "scope":{"file":"bench.txt","locator":"适用范围"}
+  },
+  "slides":[
+    {
+      "layout":5,"seconds":45,"role":"问题与比较设计","claim":"在同一转速和测点下比较两种支撑条件。","refs":["method"],
+      "objects":[
+        {"kind":"text","slot":0,"text":"橡胶垫如何影响风机底座振动？","font":"Microsoft YaHei","pt":32,"bold":true,"color":"18384A"},
+        {"kind":"text","box":[0.7,2.04,8.6,0.46],"text":"台架实验  /  合成示例","font":"Microsoft YaHei","pt":15,"bold":true,"color":"226B71"},
+        {"kind":"text","box":[0.7,2.76,8.6,1.0],"text":"同一台风机，同一转速，\n三个固定测点。","font":"Microsoft YaHei","pt":28,"color":"18384A"},
+        {"kind":"text","box":[0.7,4.48,8.5,1.05],"text":"将转速固定在 1200 r/min，加垫前后各测一次加速度有效值。","font":"Microsoft YaHei","pt":21,"color":"334D5A"},
+        {"kind":"text","box":[0.7,6.78,8.6,0.4],"text":"来源  ·  台架振动记录，方法","font":"Microsoft YaHei","pt":13,"color":"455C68"}
+      ],
+      "notes":"先明确比较对象。读数来自同一台风机和三个固定位置。位置配对使我们可以逐点比较加垫前后的读数。下面按 A、B、C 顺序看结果。"
+    },
+    {
+      "layout":5,"seconds":90,"role":"主要结果","claim":"加垫后三个测点的加速度读数均低于各自原底座读数。","refs":["method","data"],
+      "objects":[
+        {"kind":"text","slot":0,"text":"三个测点的振动读数均下降","font":"Microsoft YaHei","pt":32,"bold":true,"color":"18384A"},
+        {"kind":"chart","name":"三测点配对读数","box":[0.7,1.65,8.6,4.63],"csv":"readings.csv","category":"测点","series":["原底座","加橡胶垫"],"number_format":"0.00","chart":"column","unit":"加速度有效值 (m/s²)","refs":["data"]},
+        {"kind":"text","box":[0.7,6.53,8.6,0.64],"text":"表 1  ·  A 点从 1.20 降至 0.84 m/s²。每根柱对应一次读数。","font":"Microsoft YaHei","pt":15,"color":"334D5A","refs":["method","data"]}
+      ],
+      "notes":"每一组柱子对应同一位置。先读 A 点的两根柱，再沿横轴核对 B、C 两组。这里只描述三个位置的方向，不做统计显著性判断。"
+    },
+    {
+      "layout":5,"seconds":45,"role":"解释与限制","claim":"这次观测覆盖一台风机、一个转速和一次配对比较。","refs":["scope","data"],
+      "objects":[
+        {"kind":"text","slot":0,"text":"结论适用于本次台架工况","font":"Microsoft YaHei","pt":32,"bold":true,"color":"18384A"},
+        {"kind":"text","box":[0.7,1.85,8.5,0.5],"text":"观测范围","font":"Microsoft YaHei","pt":18,"bold":true,"color":"226B71"},
+        {"kind":"text","box":[0.7,2.45,8.5,1.25],"text":"一台风机在 1200 r/min 下运行时，加垫后三处测点的读数均较低。","font":"Microsoft YaHei","pt":24,"color":"18384A","refs":["method","data"]},
+        {"kind":"text","box":[0.7,4.14,8.5,0.5],"text":"证据边界","font":"Microsoft YaHei","pt":18,"bold":true,"color":"226B71"},
+        {"kind":"text","box":[0.7,4.74,8.5,1.32],"text":"每处只有一对读数。要判断重复性，还需要在相同条件下重复运行。","font":"Microsoft YaHei","pt":22,"color":"334D5A","refs":["scope"]},
+        {"kind":"text","box":[0.7,6.78,8.6,0.4],"text":"来源  ·  台架振动记录，适用范围；表 1","font":"Microsoft YaHei","pt":13,"color":"455C68"}
+      ],
+      "notes":"三个位置回答了本次观测的空间范围。重复运行是另一个问题，已有记录没有给出重复性或测量不确定度。"
+    }
+  ]
+}

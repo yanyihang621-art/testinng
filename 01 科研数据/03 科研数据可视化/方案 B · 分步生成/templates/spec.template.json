@@ -1,0 +1,35 @@
+{
+  "_note": "viz spec 最小模板（复制到 work/spec.json 后按本次任务改；不写 spec 则采用规则提议）。",
+  "chart": {
+    "type": "bar",
+    "reason": "分类间比大小：位置与长度最准",
+    "override_reason": null
+  },
+  "encoding": {
+    "x": {"column": "process", "bin": null, "level_order": null},
+    "y": {"column": "strength", "aggregate": "mean"},
+    "group": {"column": "batch"},
+    "errorbar": {"kind": "sd"},
+    "scale_x": "linear",
+    "scale_y": "linear",
+    "sort": "none"
+  },
+  "labels": {
+    "xlabel": "process",
+    "ylabel": "Mean strength (MPa)",
+    "unit_x": null,
+    "unit_y": "MPa",
+    "title": null,
+    "caption": null
+  },
+  "annotation": {"significance": []},
+  "export": {
+    "formats": ["svg", "pdf", "png"],
+    "png_dpi": 300,
+    "width_in": 3.4,
+    "height_in": 2.6,
+    "min_font_pt": 6.0,
+    "file_stem": "figure"
+  },
+  "style": {"palette": "cvd_gray_verified", "grid": "y"}
+}

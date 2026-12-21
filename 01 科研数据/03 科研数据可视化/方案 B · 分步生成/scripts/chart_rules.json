@@ -1,0 +1,93 @@
+{
+  "_readme": "图型选择规则表。改这里就能适配新任务：charts 里每条给 goals / x_role / y_role / priority / why；avoid 里每条给 goals + chart + because，会被写进 plan.chart_proposal.forbidden 并被 chart_avoid_respected 核验。",
+  "priority_note": "分数 = priority + 场景加分（类别数少 / 行数少）；同分按 chart 名字典序。",
+  "charts": {
+    "bar": {
+      "goals": ["compare", "composition", "unspecified"],
+      "x_role": ["categorical", "ordinal", "numeric"],
+      "y_role": ["numeric"],
+      "group_role": null,
+      "priority": 20,
+      "prefer_when_category_count_lte": 8,
+      "why": "分类之间比大小：位置与长度是最准确的视觉通道，柱高直接等于该组统计量；x 若为连续列则先分箱再画，并在图注写明箱宽"
+    },
+    "box": {
+      "goals": ["compare", "distribution", "unspecified"],
+      "x_role": ["categorical", "ordinal"],
+      "y_role": ["numeric"],
+      "group_role": null,
+      "priority": 13,
+      "prefer_when_category_count_lte": 10,
+      "why": "既要看组间中位数差、又不想丢掉组内离散度时用箱线：中位数、四分位距与离群点一次给全"
+    },
+    "violin": {
+      "goals": ["distribution", "compare"],
+      "x_role": ["categorical", "ordinal"],
+      "y_role": ["numeric"],
+      "group_role": null,
+      "priority": 11,
+      "why": "组内分布出现双峰时箱线看不出来；小提琴的核密度能显示形状，但宽度是估计量，图注必须说明"
+    },
+    "hist": {
+      "goals": ["distribution"],
+      "x_role": ["numeric"],
+      "y_role": null,
+      "group_role": null,
+      "priority": 21,
+      "why": "单变量分布首选直方图：箱数与箱宽必须写明，纵轴是计数或密度，不能同时当两种"
+    },
+    "line": {
+      "goals": ["trend", "relationship"],
+      "x_role": ["time", "ordinal", "numeric"],
+      "y_role": ["numeric"],
+      "group_role": null,
+      "priority": 20,
+      "why": "x 有内在顺序（时间、剂量、序号）时用折线：线段本身表达“相邻点之间连续”，无序分类不能用"
+    },
+    "scatter": {
+      "goals": ["relationship", "correlation", "trend", "compare"],
+      "x_role": ["numeric"],
+      "y_role": ["numeric"],
+      "group_role": null,
+      "priority": 20,
+      "prefer_when_rows_lte": 400,
+      "why": "两个连续变量的关系用散点：每个点是一行原始记录，重叠时用透明度而不是抖动改坐标"
+    },
+    "heatmap": {
+      "goals": ["correlation"],
+      "x_role": null,
+      "y_role": null,
+      "group_role": null,
+      "priority": 23,
+      "requires_numeric_columns": 3,
+      "why": "多列之间的相关结构用热图矩阵：只取连续测量列（低基数编码分组列不作变量），色标按数据对称 [-max|r|, +max|r|] 并在图注写出，正负用发散配色且 0 居中；列数多时写清覆盖列数"
+    }
+  },
+  "avoid": [
+    {
+      "chart": "pie",
+      "goals": ["compare", "composition"],
+      "because": "角度与面积的分辨精度远低于位置与长度；超过 3 类时小扇区无法比较，题面明确点名不推荐把无序分类的比较画成饼图"
+    },
+    {
+      "chart": "bar",
+      "goals": ["trend"],
+      "because": "时间序列画成并列柱会把连续趋势切成离散类别，读者会把相邻柱当作独立组"
+    },
+    {
+      "chart": "line",
+      "goals": ["compare", "composition"],
+      "because": "无序分类之间没有相邻关系，连线会凭空造出“中间还有值”的暗示"
+    },
+    {
+      "chart": "dual_axis",
+      "goals": ["trend", "relationship", "compare"],
+      "because": "双纵轴可以让任意两条曲线看起来相关；本包不支持双轴，若任务要求必须拆成两张图并说明"
+    },
+    {
+      "chart": "stacked_bar",
+      "goals": ["compare"],
+      "because": "堆叠后只有最底层柱子的基线对齐，其余层的长度不可直接比较"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "_note": "任务 → spec 的确定性假设记录模板；正式运行时由 viz_prep 读取 task/case 并将假设写入 plan，viz_assemble 汇总为 result.task_spec_assumptions。",
+  "task": {
+    "source": "task.md",
+    "found": true,
+    "goal": "compare",
+    "goal_source": "task.md"
+  },
+  "target": {
+    "column": "strength (MPa)",
+    "source": "task.md",
+    "assumed": false
+  },
+  "group": {
+    "column": "process",
+    "source": "task.md",
+    "assumed": false
+  },
+  "chart": {
+    "proposed": "bar",
+    "chosen": "bar",
+    "override_reason": null
+  },
+  "units": {
+    "declared": {"strength (MPa)": "MPa"},
+    "on_axes": {"x": null, "y": "MPa"},
+    "assumed": false
+  },
+  "missing_policy": "complete_case",
+  "output_contract": ["case_id", "figure_paths", "caption", "verification", "sources"]
+}
