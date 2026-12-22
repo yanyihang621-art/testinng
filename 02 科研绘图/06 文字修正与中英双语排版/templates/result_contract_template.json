@@ -1,0 +1,40 @@
+{
+  "case_id": "<exact case_id from /input/case.json>",
+  "topic_id": "G04",
+  "status": "completed",
+  "figure": "figure.png",
+  "labels_check": "labels_check.json",
+  "target_language": "en | zh | bilingual_zh_en | bilingual_en_zh",
+  "summary": {
+    "all_labels_verified": true,
+    "target_edits_passed": 0,
+    "target_edits_total": 0,
+    "deletions_passed": 0,
+    "deletions_total": 0,
+    "preserved_anchors_passed": 0,
+    "preserved_anchors_total": 0,
+    "non_target_preserved": true,
+    "iterations_used": 1
+  },
+  "artifacts": {
+    "figure": {
+      "path": "figure.png",
+      "width": 0,
+      "height": 0,
+      "bytes": 0
+    },
+    "labels_check": {
+      "path": "labels_check.json",
+      "bytes": 0
+    }
+  },
+  "provenance": {
+    "skill": "scientific-figure-text-bilingual",
+    "generator_used": "<actual runtime image-gen tool or model>",
+    "verification_methods": [
+      "zoom_crop_visual_inspection",
+      "pixel_diff_audit"
+    ]
+  },
+  "limitations": []
+}

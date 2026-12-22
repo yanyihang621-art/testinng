@@ -1,0 +1,138 @@
+{
+  "schema_version": "g04-scientific-symbols/v1",
+  "purpose": "Reference checklist for spelling out, prompting, and verifying scientific symbols, units, formulas, and common image-generation confusables.",
+  "greek_letters": {
+    "α": "Greek lowercase alpha (α)",
+    "β": "Greek lowercase beta (β)",
+    "γ": "Greek lowercase gamma (γ)",
+    "δ": "Greek lowercase delta (δ)",
+    "Δ": "Greek uppercase Delta (Δ)",
+    "ε": "Greek lowercase epsilon (ε)",
+    "η": "Greek lowercase eta (η)",
+    "θ": "Greek lowercase theta (θ)",
+    "κ": "Greek lowercase kappa (κ)",
+    "λ": "Greek lowercase lambda (λ)",
+    "μ": "Greek lowercase mu (μ)",
+    "ν": "Greek lowercase nu (ν)",
+    "π": "Greek lowercase pi (π)",
+    "ρ": "Greek lowercase rho (ρ)",
+    "σ": "Greek lowercase sigma (σ)",
+    "Σ": "Greek uppercase Sigma (Σ)",
+    "τ": "Greek lowercase tau (τ)",
+    "φ": "Greek lowercase phi (φ)",
+    "Φ": "Greek uppercase Phi (Φ)",
+    "χ": "Greek lowercase chi (χ)",
+    "ψ": "Greek lowercase psi (ψ)",
+    "ω": "Greek lowercase omega (ω)",
+    "Ω": "Greek uppercase Omega (Ω)"
+  },
+  "operators_and_signs": {
+    "±": "plus-minus sign (±)",
+    "×": "multiplication sign (×, NOT letter x)",
+    "−": "mathematical minus sign (−, NOT short hyphen)",
+    "≥": "greater-than-or-equal-to sign (≥)",
+    "≤": "less-than-or-equal-to sign (≤)",
+    "≈": "approximately-equal sign (≈)",
+    "≠": "not-equal sign (≠)",
+    "→": "rightward reaction/flow arrow (→)",
+    "⇌": "reversible equilibrium arrows (⇌)",
+    "°": "degree symbol (° as in °C, NOT letter o or zero)",
+    "·": "middle dot separator (· as in m²·s⁻¹)",
+    "∞": "infinity symbol (∞)",
+    "‰": "per-mille sign (‰)",
+    "Å": "Angstrom symbol (Å)"
+  },
+  "subscripts": {
+    "₀": "subscript 0",
+    "₁": "subscript 1",
+    "₂": "subscript 2",
+    "₃": "subscript 3",
+    "₄": "subscript 4",
+    "₅": "subscript 5",
+    "₆": "subscript 6",
+    "₇": "subscript 7",
+    "₈": "subscript 8",
+    "₉": "subscript 9",
+    "ᵢ": "subscript i",
+    "ⱼ": "subscript j",
+    "ₙ": "subscript n",
+    "ₓ": "subscript x"
+  },
+  "superscripts": {
+    "⁰": "superscript 0",
+    "¹": "superscript 1",
+    "²": "superscript 2",
+    "³": "superscript 3",
+    "⁴": "superscript 4",
+    "⁵": "superscript 5",
+    "⁶": "superscript 6",
+    "⁷": "superscript 7",
+    "⁸": "superscript 8",
+    "⁹": "superscript 9",
+    "⁺": "superscript plus (+)",
+    "⁻": "superscript minus (−)"
+  },
+  "non_breakable_unit_patterns": [
+    "\\d+(?:\\.\\d+)?\\s*(?:°C|K|nm|μm|um|mm|cm|m|km|mL|μL|uL|L|mg|μg|ug|g|kg|mol|mmol|μmol|mM|μM|nM|M|Pa|kPa|MPa|GPa|Hz|kHz|MHz|GHz|eV|keV|MeV|J|kJ|W|mW|V|mV|A|mA|μA|s|ms|μs|min|h|d|rpm|%)",
+    "p\\s*[<>=≤≥]\\s*\\d+(?:\\.\\d+)?",
+    "R[²2]\\s*[=><≥≤]\\s*\\d+(?:\\.\\d+)?",
+    "10[⁻-]?[⁰¹²³⁴⁵⁶⁷⁸⁹0-9]+"
+  ],
+  "high_risk_confusables": [
+    {
+      "pattern": "μ",
+      "risk": "Often corrupted to 'u' or 'M'",
+      "prompt_hint": "Render true Greek lowercase mu (μ), NOT Latin letter u."
+    },
+    {
+      "pattern": "°C",
+      "risk": "Degree circle dropped or rendered as letter 'o' or '0'",
+      "prompt_hint": "Render small raised degree circle followed by capital C (°C)."
+    },
+    {
+      "pattern": "pH",
+      "risk": "Casing corrupted to 'PH' or 'ph'",
+      "prompt_hint": "Exact casing: lowercase p, uppercase H (pH)."
+    },
+    {
+      "pattern": "mL",
+      "risk": "Casing corrupted to 'ml' or 'ML'",
+      "prompt_hint": "Exact casing: lowercase m, uppercase L (mL)."
+    },
+    {
+      "pattern": "mM",
+      "risk": "Confused with 'MM' or 'mm'",
+      "prompt_hint": "Exact casing: lowercase m, uppercase M (mM, millimolar)."
+    },
+    {
+      "pattern": "×",
+      "risk": "Replaced with lowercase letter x",
+      "prompt_hint": "Render clean mathematical multiplication cross (×)."
+    },
+    {
+      "pattern": "α",
+      "risk": "Corrupted to Latin 'a' (e.g. TNF-α -> TNF-a)",
+      "prompt_hint": "Render true Greek lowercase alpha (α)."
+    },
+    {
+      "pattern": "β",
+      "risk": "Corrupted to Latin 'B' (e.g. IL-1β -> IL-1B)",
+      "prompt_hint": "Render true Greek lowercase beta (β)."
+    },
+    {
+      "pattern": "γ",
+      "risk": "Corrupted to Latin 'y' (e.g. IFN-γ -> IFN-y)",
+      "prompt_hint": "Render true Greek lowercase gamma (γ)."
+    },
+    {
+      "pattern": "κ",
+      "risk": "Corrupted to Latin 'k' (e.g. NF-κB -> NF-kB)",
+      "prompt_hint": "Render true Greek lowercase kappa (κ)."
+    },
+    {
+      "pattern": "Δ",
+      "risk": "Corrupted to 'A' or triangle artifact",
+      "prompt_hint": "Render crisp Greek uppercase Delta (Δ)."
+    }
+  ]
+}

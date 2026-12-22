@@ -1,0 +1,55 @@
+{
+  "schema_version": "g04-label-ledger/v1",
+  "case_id": "<case_id from /input/case.json>",
+  "topic_id": "G04",
+  "title": "<case title>",
+  "source_image": {
+    "path": "/input/original.png",
+    "width": 0,
+    "height": 0,
+    "aspect_ratio": 1.0,
+    "orientation": "landscape | portrait | square | wide_horizontal"
+  },
+  "language_policy": {
+    "required_language": "en | zh | bilingual_zh_en | bilingual_en_zh",
+    "prompt_language_for_model": "en | zh | bilingual",
+    "forbid_unrequested_language_variants": true,
+    "forbid_self_translation": true,
+    "forbid_qualifier_omission": true
+  },
+  "font_rules": {
+    "source_file": "/input/font_rules.json",
+    "raw": {}
+  },
+  "capability_scope": {
+    "source_file": "/input/capability_scope.json",
+    "raw": {}
+  },
+  "edit_strategy": {
+    "mode": "localized_crop_or_full | full_image_then_crop_repair",
+    "estimated_edit_coverage": "low (<15%) | medium (15-40%) | high (>40%)",
+    "preserve_aspect_ratio": true,
+    "notes": ""
+  },
+  "labels": [
+    {
+      "label_id": "L01",
+      "operation": "replace | formula_fix | translate | bilingual | wrap_long | delete | preserve",
+      "priority": "critical | high | anchor",
+      "region_hint": "<quadrant / panel / box description>",
+      "bbox_norm": [0.0, 0.0, 0.0, 0.0],
+      "source_text": "<exact original text in original.png>",
+      "expected_text": "<exact required target text; empty string for delete>",
+      "bilingual_layout": "none | stacked_zh_top | stacked_en_top | inline_zh_first | inline_en_first",
+      "planned_lines": ["<line 1>", "<line 2>"],
+      "symbol_alerts": [],
+      "spelling_breakdown": "",
+      "keep_verbatim_tokens": [],
+      "font_hint": "",
+      "notes": ""
+    }
+  ],
+  "global_preserve_locks": [
+    "<non-target labels, symbols, arrows, colors, and layout zones that must remain unchanged>"
+  ]
+}

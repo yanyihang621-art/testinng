@@ -1,0 +1,79 @@
+{
+  "schema_version": "g04-labels-check/v1",
+  "case_id": "<case_id from /input/case.json>",
+  "topic_id": "G04",
+  "source_image": "/input/original.png",
+  "output_image": "figure.png",
+  "target_language": "en | zh | bilingual_zh_en | bilingual_en_zh",
+  "language_compliance": {
+    "required_language": "en | zh | bilingual_zh_en | bilingual_en_zh",
+    "actual_language": "en | zh | bilingual_zh_en | bilingual_en_zh",
+    "unrequested_language_variants_created": false,
+    "prompt_language_leakage_detected": false,
+    "pass": true
+  },
+  "font_rules_compliance": {
+    "rules_file": "/input/font_rules.json",
+    "applied_summary": "",
+    "pass": true
+  },
+  "capability_scope_compliance": {
+    "scope_file": "/input/capability_scope.json",
+    "no_unauthorized_translation": true,
+    "no_qualifier_omission": true,
+    "out_of_scope_items": [],
+    "pass": true
+  },
+  "image_integrity": {
+    "original_size": [0, 0],
+    "output_size": [0, 0],
+    "aspect_ratio_delta": 0.0,
+    "non_target_mean_abs_diff": 0.0,
+    "non_target_changed_area_ratio": 0.0,
+    "structure_and_relations_preserved": true
+  },
+  "summary": {
+    "total_checked": 0,
+    "target_edits_total": 0,
+    "target_edits_passed": 0,
+    "deletions_total": 0,
+    "deletions_passed": 0,
+    "preserved_anchors_total": 0,
+    "preserved_anchors_passed": 0,
+    "all_passed": true
+  },
+  "labels": [
+    {
+      "label_id": "L01",
+      "operation": "replace | formula_fix | translate | bilingual | wrap_long | delete | preserve",
+      "location": "<spatial anchor description>",
+      "bbox_norm": [0.0, 0.0, 0.0, 0.0],
+      "source_text": "<original text>",
+      "expected_text": "<target text; empty for delete>",
+      "observed_text": "<actually verified text from final figure.png; empty for verified deletion>",
+      "exact_match": true,
+      "symbols_and_units_verified": true,
+      "line_breaks": [],
+      "readability_check": {
+        "no_overlap": true,
+        "no_occlusion": true,
+        "no_truncation": true,
+        "font_hierarchy_ok": true,
+        "contrast_ok": true
+      },
+      "status": "pass | fail | partial",
+      "verification_method": "zoom_crop_visual_inspection | visual_and_ocr | pixel_diff_and_visual",
+      "notes": ""
+    }
+  ],
+  "iterations": [
+    {
+      "round": 1,
+      "strategy": "full_image_edit | localized_crop_edit | crop_repair_composite",
+      "generator_used": "<actual tool or model identifier used at runtime>",
+      "issues_found": [],
+      "action_taken": "accepted | revised"
+    }
+  ],
+  "limitations": []
+}

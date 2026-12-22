@@ -1,0 +1,277 @@
+{
+  "schema_version": "g04-synthetic-fixtures/v1",
+  "description": "Text-only synthetic regression fixtures modeling the 5 core G04 archetypes for local automated testing (no binary images stored in package).",
+  "cases": [
+    {
+      "id": "SYN-R01",
+      "archetype": "targeted_typo_english_lock",
+      "image_size": [1600, 1000],
+      "case_json": {
+        "case_id": "SYN-R01",
+        "topic_id": "G04",
+        "title": "RA 机制图 MAPs→MMPs 定点修正（保持英文）",
+        "task_file": "/input/task.md",
+        "output_contract": {
+          "figure": {"type": "path", "required": true, "value": "figure.png"},
+          "labels_check": {"type": "path", "required": true, "value": "labels_check.json"}
+        },
+        "output_root": "/app/output"
+      },
+      "task_md": "# 任务要求\n将图中右下角通路框中的拼写错误 `MAPs` 修正为 `MMPs`。整图必须保持英文版本，禁止因为本说明是中文而翻译其他任何标签。",
+      "capability_scope": {
+        "target_language": "en",
+        "forbid_self_translation": true,
+        "preserve_non_target_elements": true
+      },
+      "font_rules": {
+        "latin_font": "Arial / sans-serif",
+        "preserve_original_hierarchy": true
+      },
+      "edits": [
+        {
+          "label_id": "L01",
+          "operation": "replace",
+          "region_hint": "bottom-right effector box",
+          "bbox_norm": [0.62, 0.68, 0.80, 0.80],
+          "source_text": "MAPs",
+          "expected_text": "MMPs"
+        },
+        {
+          "label_id": "A01",
+          "operation": "preserve",
+          "region_hint": "top-left cytokine label",
+          "bbox_norm": [0.08, 0.14, 0.28, 0.24],
+          "source_text": "TNF-α / IL-1β",
+          "expected_text": "TNF-α / IL-1β"
+        }
+      ]
+    },
+    {
+      "id": "SYN-R02",
+      "archetype": "glossary_translation_zh",
+      "image_size": [1400, 950],
+      "case_json": {
+        "case_id": "SYN-R02",
+        "topic_id": "G04",
+        "title": "算法流程图按确认词表转中文",
+        "task_file": "/input/task.md",
+        "output_contract": {
+          "figure": {"type": "path", "required": true, "value": "figure.png"},
+          "labels_check": {"type": "path", "required": true, "value": "labels_check.json"}
+        },
+        "output_root": "/app/output"
+      },
+      "task_md": "# 任务要求\n严格按照 terms.json 中的确认中英对照表将算法流程图转为中文版本；词表中声明保留英文的缩写和符号不得翻译。",
+      "capability_scope": {
+        "target_language": "zh",
+        "forbid_self_translation": true,
+        "use_confirmed_glossary_only": true
+      },
+      "font_rules": {
+        "cjk_font": "Noto Sans CJK SC / Source Han Sans SC",
+        "latin_font": "Arial",
+        "align": "center"
+      },
+      "terms_json": {
+        "terms": [
+          {"en": "Input Spectra", "zh": "输入光谱数据", "location": "left input box"},
+          {"en": "Multi-scale Feature Extractor", "zh": "多尺度特征提取模块", "location": "middle-left encoder"},
+          {"en": "Attention Fusion", "zh": "注意力融合层", "location": "center fusion box"},
+          {"en": "Loss", "zh": "Loss", "keep": true, "location": "bottom loss arrow"}
+        ],
+        "keep_verbatim": ["MLP", "L2", "λ"]
+      },
+      "edits": [
+        {
+          "label_id": "L01",
+          "operation": "translate",
+          "region_hint": "left input box",
+          "bbox_norm": [0.06, 0.35, 0.24, 0.55],
+          "source_text": "Input Spectra",
+          "expected_text": "输入光谱数据"
+        },
+        {
+          "label_id": "L02",
+          "operation": "translate",
+          "region_hint": "middle-left encoder",
+          "bbox_norm": [0.30, 0.35, 0.54, 0.55],
+          "source_text": "Multi-scale Feature Extractor",
+          "expected_text": "多尺度特征提取模块"
+        },
+        {
+          "label_id": "L03",
+          "operation": "translate",
+          "region_hint": "center fusion box",
+          "bbox_norm": [0.62, 0.35, 0.84, 0.55],
+          "source_text": "Attention Fusion",
+          "expected_text": "注意力融合层"
+        },
+        {
+          "label_id": "A01",
+          "operation": "preserve",
+          "region_hint": "bottom loss arrow",
+          "bbox_norm": [0.42, 0.72, 0.56, 0.82],
+          "source_text": "Loss",
+          "expected_text": "Loss"
+        }
+      ]
+    },
+    {
+      "id": "SYN-R03",
+      "archetype": "wide_horizontal_three_formula_fixes",
+      "image_size": [2100, 700],
+      "case_json": {
+        "case_id": "SYN-R03",
+        "topic_id": "G04",
+        "title": "横版流程图三处文字与公式修正",
+        "task_file": "/input/task.md",
+        "output_contract": {
+          "figure": {"type": "path", "required": true, "value": "figure.png"},
+          "labels_check": {"type": "path", "required": true, "value": "labels_check.json"}
+        },
+        "output_root": "/app/output"
+      },
+      "task_md": "# 任务要求\n保持横版宽幅比例不变，仅修正图中三处文字与科学公式：CO2->CO₂、10 um->10 μm、1.5x10-3 mM->1.5×10⁻³ mM。",
+      "capability_scope": {
+        "target_language": "en",
+        "preserve_aspect_ratio": true,
+        "preserve_non_target_elements": true
+      },
+      "font_rules": {
+        "latin_font": "Helvetica / Arial",
+        "math_symbols": "true Unicode Greek, subscript, superscript"
+      },
+      "edits": [
+        {
+          "label_id": "L01",
+          "operation": "formula_fix",
+          "region_hint": "stage 1 gas inlet",
+          "bbox_norm": [0.08, 0.35, 0.22, 0.55],
+          "source_text": "CO2 (25 oC)",
+          "expected_text": "CO₂ (25 °C)"
+        },
+        {
+          "label_id": "L02",
+          "operation": "formula_fix",
+          "region_hint": "stage 2 membrane pore size",
+          "bbox_norm": [0.42, 0.35, 0.56, 0.55],
+          "source_text": "Pore: 10 um",
+          "expected_text": "Pore: 10 μm"
+        },
+        {
+          "label_id": "L03",
+          "operation": "formula_fix",
+          "region_hint": "stage 3 concentration",
+          "bbox_norm": [0.74, 0.35, 0.92, 0.55],
+          "source_text": "1.5x10-3 mM",
+          "expected_text": "1.5×10⁻³ mM"
+        },
+        {
+          "label_id": "A01",
+          "operation": "preserve",
+          "region_hint": "top stage header",
+          "bbox_norm": [0.35, 0.08, 0.65, 0.20],
+          "source_text": "Catalytic Flow Pipeline",
+          "expected_text": "Catalytic Flow Pipeline"
+        }
+      ]
+    },
+    {
+      "id": "SYN-R04",
+      "archetype": "long_title_and_threshold_deletion",
+      "image_size": [1500, 1000],
+      "case_json": {
+        "case_id": "SYN-R04",
+        "topic_id": "G04",
+        "title": "技术路线长标题替换与阈值删除",
+        "task_file": "/input/task.md",
+        "output_contract": {
+          "figure": {"type": "path", "required": true, "value": "figure.png"},
+          "labels_check": {"type": "path", "required": true, "value": "labels_check.json"}
+        },
+        "output_root": "/app/output"
+      },
+      "task_md": "# 任务要求\n1. 将顶部短标题替换为完整长标题，不得删减任何科学限定语，合理换行居中。\n2. 彻底删除过滤节点中的阈值注释 `R² > 0.85` 并自然补全背景。",
+      "capability_scope": {
+        "target_language": "zh",
+        "forbid_qualifier_omission": true,
+        "preserve_non_target_elements": true
+      },
+      "font_rules": {
+        "cjk_font": "Noto Sans CJK SC",
+        "title_align": "center"
+      },
+      "edits": [
+        {
+          "label_id": "L01",
+          "operation": "wrap_long",
+          "region_hint": "top main title banner",
+          "bbox_norm": [0.12, 0.04, 0.88, 0.16],
+          "source_text": "技术路线图",
+          "expected_text": "面向复杂多相催化体系的高通量原位表征与多尺度动力学建模技术路线图"
+        },
+        {
+          "label_id": "L02",
+          "operation": "delete",
+          "region_hint": "filter box bottom threshold annotation",
+          "bbox_norm": [0.40, 0.56, 0.60, 0.66],
+          "source_text": "R² > 0.85",
+          "expected_text": ""
+        },
+        {
+          "label_id": "A01",
+          "operation": "preserve",
+          "region_hint": "left stage label",
+          "bbox_norm": [0.08, 0.48, 0.28, 0.60],
+          "source_text": "样本前处理",
+          "expected_text": "样本前处理"
+        }
+      ]
+    },
+    {
+      "id": "SYN-BI",
+      "archetype": "bilingual_stacked_typesetting",
+      "image_size": [1400, 900],
+      "case_json": {
+        "case_id": "SYN-BI",
+        "topic_id": "G04",
+        "title": "机制示意图中英双语排版（中文在上、英文在下）",
+        "task_file": "/input/task.md",
+        "output_contract": {
+          "figure": {"type": "path", "required": true, "value": "figure.png"},
+          "labels_check": {"type": "path", "required": true, "value": "labels_check.json"}
+        },
+        "output_root": "/app/output"
+      },
+      "task_md": "# 任务要求\n将目标节点排成中英双语（中文在上、英文在下），仅输出这一版双语图，不得额外输出单语图。",
+      "capability_scope": {
+        "target_language": "bilingual_zh_en",
+        "forbid_unrequested_language_variants": true
+      },
+      "font_rules": {
+        "cjk_font": "Source Han Sans SC",
+        "latin_font": "Arial",
+        "secondary_scale": 0.82
+      },
+      "edits": [
+        {
+          "label_id": "L01",
+          "operation": "bilingual",
+          "bilingual_layout": "stacked_zh_top",
+          "region_hint": "top-center pathway box",
+          "bbox_norm": [0.30, 0.25, 0.70, 0.45],
+          "source_text": "Oxidative Stress",
+          "expected_text": "氧化应激反应\nOxidative Stress Response"
+        },
+        {
+          "label_id": "A01",
+          "operation": "preserve",
+          "region_hint": "bottom molecule tag",
+          "bbox_norm": [0.42, 0.72, 0.58, 0.82],
+          "source_text": "ROS (25 °C)",
+          "expected_text": "ROS (25 °C)"
+        }
+      ]
+    }
+  ]
+}
